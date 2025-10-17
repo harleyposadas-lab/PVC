@@ -1,0 +1,21 @@
+{
+  "name": "proyector-ventas-compras",
+  "version": "1.0.0",
+  "description": "Prototipo del Proyector de Ventas y Compras para Mercado Libre",
+  "main": "listado-proyecciones.html",
+  "scripts": {
+    "start": "fury start",
+    "build": "fury build",
+    "deploy": "fury deploy"
+  },
+  "keywords": ["proyector", "ventas", "compras", "mercadolibre", "prototype"],
+  "author": "Buying Operations Team",
+  "license": "PRIVATE",
+  "dependencies": {},
+  "devDependencies": {},
+  "fury": {
+    "entry": "listado-proyecciones.html",
+    "static": true,
+    "environment": "staging"
+  }
+}

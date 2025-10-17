@@ -1,0 +1,7045 @@
+/* Import Google Fonts as fallback */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* General Body Styles */
+body {
+    font-family: 'Proxima Nova', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background-color: #ededed;
+    margin: 0;
+    color: rgba(0,0,0,0.9);
+}
+
+/* Ensure all elements inherit Proxima Nova font */
+* {
+    font-family: 'Proxima Nova', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Spinner for processing states */
+.card.processing {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.7;
+}
+
+.card.processing::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
+    border: 3px solid rgba(59, 130, 246, 0.3);
+    border-top: 3px solid #3b82f6;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    z-index: 10;
+}
+
+.card.processing::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 8px;
+    z-index: 5;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Page Layout */
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 64px);
+}
+
+/* Navigation Bar */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: #FFE600;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.navbar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+    height: 64px;
+}
+
+.navbar-left, .navbar-right {
+    display: flex;
+    align-items: center;
+}
+
+.logo {
+    width: 134px;
+    height: 34px;
+}
+
+.tool-name {
+    font-size: 16px;
+    padding-left: 8px;
+    border-left: 1px solid rgba(0, 0, 0, 0.25);
+    margin-left: 8px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+}
+
+.site-selector, .profile-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #FFE600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Main Content */
+.main-container {
+    flex: 1;
+    padding: 32px 40px 100px 40px;
+    display: flex;
+    justify-content: center;
+}
+
+.body-container {
+    width: 100%;
+    max-width: 752px;
+    margin: 0 auto;
+}
+
+/* Espaciado específico para formularios */
+.form-body-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* 40px entre header y content en formularios */
+}
+
+.page-header {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    padding: 0; /* Remove any inherited padding */
+}
+
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #3483FA;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.chevron-left {
+    transform: rotate(90deg);
+}
+
+h1 {
+    font-size: 24px;
+    margin: 0;
+    font-weight: 600;
+    font-family: 'Proxima Nova', sans-serif;
+}
+
+.title-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.info-icon {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.info-icon:hover {
+    opacity: 0.8;
+}
+
+/* Title Group - agrupa título y subtítulo */
+.title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 10px; /* 10px entre título y subtítulo */
+}
+
+.page-header .subtitle {
+    font-size: 16px;
+    color: rgba(0,0,0,0.55);
+    margin: 0; /* Reset margin, gap maneja el espaciado */
+}
+
+/* Content specific styles */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px; /* 40px entre subtítulo y proveedor */
+}
+
+/* Data Presets Styles */
+.data-presets {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    align-items: center;
+    justify-content: flex-start;
+    padding-bottom: 4px;
+    margin-top: 32px;
+}
+
+.presets-container {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: flex-start;
+}
+
+.preset-tag {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 7px 12px;
+    border-radius: 56px;
+    border: 1.2px solid #2968C8;
+    background-color: rgba(65, 137, 230, 0.1);
+    position: relative;
+}
+
+.preset-tag span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: #2968C8;
+    line-height: 18px;
+    white-space: nowrap;
+}
+
+.preset-tag.selected {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 7px 12px;
+    border-radius: 56px;
+    border: 1.2px solid #2968C8;
+    background-color: rgba(65, 137, 230, 0.1);
+    position: relative;
+}
+
+.preset-tag.selected span {
+    color: #2968C8;
+}
+
+/* Preset tag disabled/inactive state */
+.preset-tag:not(.selected) {
+    background-color: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.1);
+}
+
+.preset-tag:not(.selected) span {
+    color: rgba(0,0,0,0.25);
+}
+
+.preset-tag:not(.selected) svg {
+    display: none;
+}
+
+/* Preset tag hover states */
+.preset-tag:not(.selected):hover {
+    background-color: rgba(0,0,0,0.08);
+    cursor: pointer;
+}
+
+.preset-tag.selected:hover {
+    background-color: rgba(65, 137, 230, 0.15);
+    cursor: pointer;
+}
+
+.columns-section {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.columns-divider {
+    background-color: rgba(0,0,0,0.1);
+    height: 20px;
+    width: 1px;
+    flex-shrink: 0;
+}
+
+/* Toolbar Divider - same characteristics as columns-divider */
+.toolbar-divider {
+    background-color: rgba(0,0,0,0.1);
+    height: 20px;
+    width: 1px;
+    flex-shrink: 0;
+}
+
+/* Products Counter */
+.products-counter {
+    width: 81px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    text-align: right;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    font-family: 'Proxima Nova', sans-serif;
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px !important;
+    line-height: 18px;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.products-counter span {
+    font-family: 'Proxima Nova';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: rgba(0, 0, 0, 0.55);
+    text-align: right;
+    width: 100%;
+}
+
+.columns-button {
+    display: flex;
+    flex-direction: row;
+    gap: 4px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 8px;
+    border-radius: 5px;
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.columns-button:hover {
+    background-color: #E8E8E8;
+}
+
+.columns-button span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0,0,0,0.9);
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+/* Horizontal Divider */
+.horizontal-divider {
+    width: 1590px;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.1);
+    margin: 20px 0 16px 0;
+}
+
+.provider-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+}
+
+.provider-header h2 {
+    font-size: 24px;
+    margin: 0;
+    font-weight: 600;
+    font-family: 'Proxima Nova', sans-serif;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.provider-header .divider {
+    width: 1px;
+    height: 20px;
+    background-color: rgba(0,0,0,0.1);
+}
+
+.provider-header .provider-info-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+}
+
+.provider-header span {
+    font-size: 16px;
+    font-family: 'Proxima Nova', sans-serif;
+    color: rgba(0,0,0,0.55);
+}
+
+/* Form Styles */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.card {
+    background-color: #fff;
+    border-radius: 6px;
+    box-shadow: 0px 1px 2px 0px rgba(0,0,0,0.12);
+}
+
+.card-header {
+    padding: 32px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.card-header h3 {
+    font-size: 18px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 32px;
+}
+
+
+
+.projected-variables {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.projected-variables h3 {
+    font-size: 16px;
+    margin: 0;
+    font-weight: 600;
+}
+
+.pills .pill {
+    background-color: rgba(0,0,0,0.07);
+    border-radius: 12px;
+    padding: 2px 6px;
+    font-size: 11px;
+    color: rgba(0,0,0,0.55);
+    font-weight: 600;
+}
+
+/* Motive Selector */
+.motive-dropdown-container {
+    position: relative;
+}
+
+.form-label {
+    font-size: 14px;
+    font-weight: 400;
+    display: block;
+    margin-bottom: 4px;
+    padding-left: 6px;
+}
+
+.motive-selector {
+    position: relative;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 6px;
+    padding: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    background-color: #fff;
+    min-height: 48px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.motive-selector:hover:not(.open) {
+    border-color: rgba(0,0,0,0.9); /* Hover borde 90% */
+}
+
+.motive-selector.open {
+    border-color: #3483FA;
+    border-width: 2px; /* Borde de 2px cuando está abierto */
+}
+
+/* Chevron dropdown styles */
+.motive-selector .chevron-down {
+    transition: transform 0.2s ease;
+}
+
+.motive-selector .chevron-down path {
+    fill: #3483FA; /* Chevron azul */
+}
+
+.motive-selector.open .chevron-down {
+    transform: rotate(180deg); /* Rotar hacia arriba cuando está abierto */
+}
+
+.motive-selector .tags {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 6px;
+    flex-grow: 1;
+    position: relative;
+}
+
+.motive-selector .tag {
+    background-color: #fff;
+    border: 1.2px solid rgba(0,0,0,0.25);
+    border-radius: 56px;
+    padding: 4px 6px 4px 10px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.close-tag {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: rgba(0,0,0,0.45);
+    cursor: pointer;
+    line-height: 1;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.close-tag:hover {
+    color: rgba(0,0,0,0.9);
+}
+
+.motive-selector .more-tags {
+    background-color: #f5f5f5;
+    border: 1.2px solid rgba(0,0,0,0.25);
+    border-radius: 56px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.motive-options {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background-color: #FFFFFF;
+    border: 1px solid rgba(0,0,0,0.1);
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0,0,0,0.1);
+    z-index: 10;
+    padding: 4px 0;
+    margin-top: 4px;
+}
+
+.option {
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background-color: #f5f5f5;
+}
+
+.option input[type="checkbox"] {
+    margin: 0;
+}
+
+/* Overflow Tag Popover - Figma Design */
+.overflow-tag-popover {
+    visibility: hidden;
+    position: fixed;
+    z-index: 1000001;
+    opacity: 0;
+    transition: opacity 0.2s ease-in-out, visibility 0.2s ease-in-out;
+    pointer-events: none;
+}
+
+.overflow-tag-popover.visible {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.overflow-tag-container {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
+    box-shadow: 0px 4px 20px rgba(0, 0, 0, 0.15);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    position: relative;
+}
+
+.overflow-tag-inner {
+    background-color: #fff;
+    border: 1.2px solid rgba(0,0,0,0.25);
+    border-radius: 56px;
+    padding: 4px 6px 4px 10px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.overflow-tag-text {
+    color: rgba(0,0,0,0.9);
+    font-size: 12px;
+    font-family: 'Proxima Nova', sans-serif;
+    line-height: 1;
+}
+
+.overflow-tag-close {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0;
+    font-size: 16px;
+    font-weight: bold;
+    color: rgba(0,0,0,0.45);
+    cursor: pointer;
+    line-height: 1;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.overflow-tag-close:hover {
+    color: rgba(0,0,0,0.9);
+}
+
+.overflow-tag-close:hover svg path {
+    fill: rgba(0,0,0,0.9);
+}
+
+.overflow-tag-close svg {
+    width: 17px;
+    height: 16px;
+}
+
+.overflow-tag-arrow {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #ffffff;
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    transform: rotate(45deg);
+    top: -4px;
+    left: 16px;
+}
+
+/* Exit Confirmation Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3000;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.modal-container {
+    /* PVC - Salir del proceso - Diseño Figma */
+    background-color: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 32px 32px 32px;
+    position: relative;
+    width: 480px;
+}
+
+.modal-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.modal-header {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;
+}
+
+.modal-title {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 24px;
+    line-height: 30px;
+    color: rgba(0, 0, 0, 0.9);
+    margin: 0;
+    text-align: left;
+    flex: 1;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 35px 0 0 0;
+    width: 100%;
+}
+
+.modal-actions .button-row {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+.modal-actions .button {
+    height: 48px;
+    padding: 17px 24px 15px 24px;
+    border-radius: 6px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 16px;
+    text-align: center;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.modal-actions .button.primary {
+    background-color: #3483fa;
+    color: #ffffff;
+}
+
+.modal-actions .button.secondary {
+    background-color: transparent;
+    color: #3483fa;
+}
+
+.button-text {
+    background: none;
+    border: none;
+    color: #3483FA;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    border-radius: 0;
+    transition: color 0.2s ease;
+}
+
+.button-text:hover {
+    color: #2968C8;
+}
+
+.card-footer {
+    padding: 32px;
+    border-top: 1px solid #e0e0e0;
+    text-align: right;
+}
+
+.button {
+    padding: 16px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Proxima Nova', sans-serif;
+    cursor: pointer;
+    height: 48px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.button.primary {
+    background-color: #3483FA;
+    color: #fff;
+}
+
+.modal-actions .button.primary {
+    padding: 12px 20px;
+    font-size: 14px;
+    height: auto;
+}
+
+.button.secondary {
+    background-color: transparent;
+    color: #3483FA;
+    border: none;
+}
+
+.button.secondary:hover {
+    background-color: rgba(65,137,236, 0.08);
+    color: #2968C8;
+    border: none;
+}
+
+.button:disabled {
+    background-color: rgba(0,0,0,0.1);
+    color: rgba(0,0,0,0.25);
+    cursor: not-allowed;
+}
+
+/* Justification Card */
+.justification-section {
+    margin-bottom: 32px;
+}
+
+.justification-section:last-child {
+    margin-bottom: 0;
+}
+
+.justification-section h4 {
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0 0 8px 0;
+    color: rgba(0,0,0,0.9);
+    transition: color 0.2s ease;
+}
+
+/* Labels específicos para campos de justificación */
+.justification-section h4.field-label {
+    font-size: 14px;
+    font-weight: 400;
+}
+
+.section-subtitle {
+    font-size: 14px;
+    color: rgba(0,0,0,0.55);
+    margin: 0 0 24px 0;
+}
+
+.checkbox-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px 16px;
+    align-items: start;
+}
+
+.checkbox-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    height: 40px;
+}
+
+.checkbox-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: 3px;
+    margin: 0;
+}
+
+.checkbox-option input[type="checkbox"]:disabled {
+    background-color: rgba(0,0,0,0.1);
+    border-color: rgba(0,0,0,0.15);
+    cursor: not-allowed;
+}
+
+.checkbox-option input[type="checkbox"]:disabled:checked {
+    background-color: rgba(0,0,0,0.15);
+    border-color: rgba(0,0,0,0.15);
+}
+
+.checkbox-option input[type="checkbox"]:disabled + label {
+    color: rgba(0,0,0,0.5);
+    cursor: not-allowed;
+}
+
+.checkbox-option-with-input {
+    grid-column: span 2;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+/* Other condition checkbox styles - full width */
+.checkbox-option-other-condition {
+    grid-column: span 2; /* Take full width across both columns */
+    padding-top: 8px; /* Adjust for visual 24px separation from checkboxes 7-8 */
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: 14px;
+}
+
+.checkbox-option-other-condition .checkbox-main {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 40px;
+}
+
+.checkbox-option-other-condition .checkbox-main input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0,0,0,0.25);
+    border-radius: 3px;
+    margin: 0;
+}
+
+/* Other condition input styles */
+.other-condition-input {
+    margin-top: 12px;
+    width: 100%; /* Take full width of the container */
+}
+
+.other-condition-input h4.field-label {
+    font-size: 14px;
+    font-weight: 400;
+    margin-bottom: 6px;
+    color: rgba(0,0,0,0.25) !important; /* Default disabled state - 25% alpha */
+    transition: color 0.2s ease;
+}
+
+/* When input is enabled, label should be fully visible */
+.other-condition-input.enabled h4.field-label {
+    color: rgba(0,0,0,1) !important; /* 100% alpha when enabled */
+}
+
+/* Ensure this label never gets error styling */
+.justification-section.error .other-condition-input h4.field-label {
+    color: rgba(0,0,0,0.25) !important; /* Keep 25% alpha when disabled */
+}
+
+.justification-section.error .other-condition-input.enabled h4.field-label {
+    color: rgba(0,0,0,1) !important; /* Keep 100% alpha when enabled */
+}
+
+/* Other condition field specific error styles */
+.other-condition-input .other-condition-error {
+    display: none;
+    align-items: center;
+    margin-top: 6px;
+    color: #F23D4F;
+    font-size: 13px;
+}
+
+/* Show error message when other condition field has error */
+.other-condition-input.error .other-condition-error {
+    display: flex;
+}
+
+/* Input error styling for other condition field */
+.other-condition-input.error input[type="text"] {
+    border-color: #F23D4F !important;
+}
+
+/* Label error styling for other condition field - ONLY when field has specific error */
+.other-condition-input.error h4.field-label {
+    color: #F23D4F !important;
+}
+
+.other-condition-input input[type="text"] {
+    width: 100%;
+    height: 48px;
+    padding: 14px 12px;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 6px;
+    font-size: 16px;
+    font-family: 'Proxima Nova', sans-serif;
+    background-color: #ffffff;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+}
+
+.other-condition-input input[type="text"]:disabled {
+    background-color: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.15);
+    color: rgba(0,0,0,0.4);
+    cursor: not-allowed;
+}
+
+.other-condition-input input[type="text"]:focus:not(:disabled) {
+    outline: none;
+    border-color: #3483FA;
+    box-shadow: 0 0 0 1px #3483FA;
+}
+
+.other-condition-input input[type="text"]::placeholder {
+    color: rgba(0,0,0,0.4);
+}
+
+/* Opportunity purchase error styles */
+.opportunity-error-message {
+    display: none;
+    align-items: center;
+    color: #F23D4F;
+    font-size: 14px;
+}
+
+.opportunity-error-message svg {
+    flex-shrink: 0;
+}
+
+/* Error state for opportunity purchase checkboxes - using error SVG */
+#opportunity-purchase-card .justification-section.error .checkbox-option input[type="checkbox"],
+#opportunity-purchase-card .justification-section.error .checkbox-option-other-condition .checkbox-main input[type="checkbox"],
+div#opportunity-purchase-card div.justification-section.error div.checkbox-option input[type="checkbox"],
+div#opportunity-purchase-card div.justification-section.error div.checkbox-option-other-condition div.checkbox-main input[type="checkbox"],
+input[type="checkbox"].checkbox-error {
+    background-image: url("data:image/svg+xml,%3Csvg width='16' height='16' viewBox='0 0 16 16' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='1' y='1' width='14' height='14' rx='2' fill='white'/%3E%3Crect x='1' y='1' width='14' height='14' rx='2' stroke='%23F23D4F' stroke-width='2'/%3E%3C/svg%3E") !important;
+    background-size: 16px 16px !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    border: none !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
+/* Show error message when in error state */
+.justification-section.error .opportunity-error-message {
+    display: flex !important;
+}
+
+.textfield {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.textfield label {
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0,0,0,0.9);
+    padding-left: 6px;
+}
+
+.textfield input {
+    height: 48px;
+    border-radius: 6px;
+    border: 1px dashed rgba(0,0,0,0.25);
+    padding: 0 12px;
+    font-size: 16px;
+    background-color: rgba(0,0,0,0.04);
+    transition: all 0.2s ease;
+    box-sizing: border-box;
+}
+
+.textfield input:focus {
+    outline: none;
+    border-color: #3483FA;
+    border-style: solid;
+    background-color: #fff;
+    box-shadow: 0 0 0 1px #3483FA;
+}
+
+.textfield input:not(:disabled):not(:focus) {
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-style: solid;
+}
+
+.textfield input:disabled {
+    background-color: rgba(0,0,0,0.04);
+    border-style: dashed;
+    color: rgba(0,0,0,0.25);
+    cursor: not-allowed;
+}
+
+.textfield.disabled label {
+    color: rgba(0,0,0,0.25);
+    font-weight: 400;
+}
+
+.textfield input::placeholder {
+    color: rgba(0,0,0,0.25);
+}
+
+.textfield.error input {
+    border-color: #F23D4F;
+    box-shadow: 0 0 0 1px #F23D4F;
+    background-color: #fff;
+}
+
+.textfield.error label {
+    color: #F23D4F;
+}
+
+.textfield .error-message {
+    display: none;
+    align-items: center;
+    gap: 0px;
+    margin-top: 4px;
+    color: #F23D4F;
+    font-size: 13px;
+}
+
+.textfield.error .error-message {
+    display: flex;
+}
+
+.textarea-container {
+    width: 100%;
+    position: relative;
+}
+
+.textarea-container textarea {
+    width: 100%;
+    height: 48px;
+    border-radius: 6px;
+    border: 1px solid rgba(0,0,0,0.25);
+    padding: 14px 12px;
+    font-size: 16px;
+    font-family: 'Proxima Nova', sans-serif;
+    resize: none;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease;
+    overflow-y: hidden;
+    min-height: 48px;
+}
+
+.textarea-container textarea:focus {
+    outline: none;
+    border-color: #3483FA;
+    box-shadow: 0 0 0 1px #3483FA;
+    height: auto;
+    overflow-y: hidden;
+}
+
+.textarea-container textarea.content-overflow {
+    height: 176px;
+    overflow-y: auto;
+}
+
+.textarea-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    width: 100%;
+    margin-top: 4px;
+    padding: 0 6px;
+}
+
+.textarea-footer.error {
+    justify-content: space-between;
+}
+
+.char-counter {
+    font-size: 13px;
+    color: rgba(0,0,0,0.55);
+}
+
+.helper-text {
+    font-size: 13px;
+    color: #f23d4f;
+    display: none;
+    align-items: center;
+    gap: 6px;
+}
+
+.helper-text svg {
+    flex-shrink: 0;
+}
+
+/* Error State */
+.justification-section.error h4,
+.justification-section.error .field-label {
+    color: #f23d4f;
+}
+
+.justification-section.error .textarea-container textarea {
+    border-color: #f23d4f;
+}
+
+.justification-section.error .textarea-container .helper-text {
+    display: flex;
+}
+
+.justification-section.error .opportunity-error-message {
+    display: flex !important;
+}
+
+.justification-section.error .textarea-footer {
+    justify-content: space-between;
+}
+
+/* Correction Order Form Styles */
+.correction-single {
+    grid-column: span 2;
+    max-width: 100%;
+}
+
+/* Align specific correction checkboxes to top */
+.correction-option-top {
+    align-items: flex-start !important;
+}
+
+/* Spacing between checkbox section and justification field in correction form */
+#correction-order-card .correction-section + .justification-section,
+#mixer-correction-order-card .correction-section + .justification-section {
+    margin-top: 32px;
+}
+
+/* Documentation Card Styles */
+.documentation-section {
+    margin-bottom: 0;
+}
+
+.input-container {
+    position: relative;
+}
+
+.input-container input[type="url"] {
+    width: 100%;
+    height: 48px;
+    padding: 14px 12px;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: 'Proxima Nova', sans-serif;
+    background-color: #ffffff;
+    box-sizing: border-box;
+}
+
+.input-container input[type="url"]:focus {
+    outline: none;
+    border: 2px solid #3483FA;
+    box-shadow: none;
+}
+
+.input-container input[type="url"]::placeholder {
+    color: rgba(0,0,0,0.55);
+}
+
+/* Link validation error styles */
+.input-container .link-error {
+    display: none;
+    margin-top: 6px;
+}
+
+.input-container.error input[type="url"] {
+    border-color: #F23D4F;
+}
+
+.input-container.error .link-error {
+    display: flex;
+}
+
+/* Link caution styles */
+.input-container .link-caution {
+    display: none;
+    margin-top: 6px;
+    color: rgba(0,0,0,0.55);
+}
+
+.input-container.valid-link .link-caution {
+    display: flex;
+}
+
+.caution-message {
+    align-items: center;
+    gap: 4px;
+}
+
+.caution-message svg {
+    flex-shrink: 0;
+}
+
+.divider-horizontal {
+    border-top: 1px solid #e0e0e0;
+    margin: 0;
+}
+
+/* Variables proyectadas card specific styles */
+.dropdown-section {
+    padding: 32px;
+}
+
+/* Campaña comercial styles */
+.campaigns-section {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.campaign-row {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start; /* Alinear por arriba para mantener inputs alineados */
+}
+
+.campaign-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.campaign-field:first-child {
+    width: 352px; /* Campaña inicial sin botón eliminar */
+}
+
+.campaign-field:last-child {
+    width: 320px; /* Vigencia */
+}
+
+/* Ajuste de dimensiones cuando hay botón de eliminación */
+.campaign-row:has(.campaign-delete-field) .campaign-field:first-child,
+.campaign-row.has-delete-btn .campaign-field:first-child,
+#initial-campaign-row:has(.campaign-delete-field) .campaign-field:first-child,
+#initial-campaign-row.has-delete-btn .campaign-field:first-child {
+    width: 288px; /* Nombre de campaña con botón eliminar */
+}
+
+.campaign-row:has(.campaign-delete-field) .campaign-field-validity,
+.campaign-row.has-delete-btn .campaign-field-validity,
+#initial-campaign-row:has(.campaign-delete-field) .campaign-field-validity,
+#initial-campaign-row.has-delete-btn .campaign-field-validity {
+    width: 320px; /* Vigencia con botón eliminar */
+}
+
+/* Campo de eliminación */
+.campaign-delete-field {
+    display: flex;
+    align-items: flex-end; /* Alinear desde abajo */
+    width: 48px;
+    height: 72px; /* Altura ajustada para alineación precisa */
+    justify-content: center;
+}
+
+.campaign-delete-btn {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none; /* Sin borde en reposo */
+    border-radius: 6px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.campaign-delete-btn:hover {
+    background-color: rgba(65, 137, 230, 0.1); /* #4189e6 al 10% */
+    color: #3483FA; /* Color del icono en hover */
+}
+
+.campaign-delete-btn:active {
+    background-color: rgba(65, 137, 230, 0.15);
+}
+
+.campaign-delete-btn svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}
+
+.text-input {
+    height: 48px;
+    padding: 0px 12px;
+    border: 1px solid rgba(0, 0, 0, 0.25); /* Estado normal: borde al 25% */
+    border-radius: 6px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+    background: white;
+    transition: border-color 0.2s ease, border-width 0.2s ease;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.text-input:hover:not(:focus):not([id^="campaign-name"]) {
+    border-color: rgba(0, 0, 0, 1.0) !important; /* Hover: borde al 100% (excepto inputs campaign-name) */
+}
+
+.campaign-field:first-child .text-input {
+    width: 352px;
+}
+
+/* Ajuste de inputs cuando hay botón de eliminación */
+.campaign-row:has(.campaign-delete-field) .campaign-field:first-child .text-input,
+.campaign-row.has-delete-btn .campaign-field:first-child .text-input,
+#initial-campaign-row:has(.campaign-delete-field) .campaign-field:first-child .text-input,
+#initial-campaign-row.has-delete-btn .campaign-field:first-child .text-input {
+    width: 288px;
+}
+
+.campaign-row:has(.campaign-delete-field) .campaign-field-validity .date-input-container,
+.campaign-row.has-delete-btn .campaign-field-validity .date-input-container,
+#initial-campaign-row:has(.campaign-delete-field) .campaign-field-validity .date-input-container,
+#initial-campaign-row.has-delete-btn .campaign-field-validity .date-input-container {
+    width: 320px;
+}
+
+.campaign-row:has(.campaign-delete-field) .campaign-field-validity .text-input,
+.campaign-row.has-delete-btn .campaign-field-validity .text-input,
+#initial-campaign-row:has(.campaign-delete-field) .campaign-field-validity .text-input,
+#initial-campaign-row.has-delete-btn .campaign-field-validity .text-input {
+    width: 320px;
+}
+
+.text-input:focus {
+    outline: none;
+    border-color: #3483FA;
+    border-width: 2px;
+}
+
+.text-input.active {
+    outline: none;
+    border-color: #3483FA;
+    border-width: 2px;
+}
+
+
+
+/* Corregir background de campos de nombre de campaña en estado idle (excepto cuando tienen error) */
+#campaign-name:not(:focus):not([style*="border-color: rgb(242, 61, 79)"]),
+#mixer-campaign-name:not(:focus):not([style*="border-color: rgb(242, 61, 79)"]),
+input[id^="campaign-name-"]:not(:focus):not([style*="border-color: rgb(242, 61, 79)"]),
+input[id^="mixer-campaign-name-"]:not(:focus):not([style*="border-color: rgb(242, 61, 79)"]) {
+    background-color: #fff !important;
+    border-color: rgba(0, 0, 0, 0.25) !important;
+    border-width: 1px !important;
+}
+
+/* Sobrescribir específicamente .text-input.active para campos de nombre de campaña */
+#campaign-name.text-input.active:not(:focus),
+#mixer-campaign-name.text-input.active:not(:focus),
+input[id^="campaign-name-"].text-input.active:not(:focus),
+input[id^="mixer-campaign-name-"].text-input.active:not(:focus) {
+    background-color: #fff !important;
+    border-color: rgba(0, 0, 0, 0.25) !important;
+    border-width: 1px !important;
+}
+
+/* Asegurar que los campos con error mantengan el borde rojo */
+.campaign-field.error .text-input {
+    border-color: #F23D4F !important;
+    border-width: 1px !important;
+}
+
+/* Asegurar que los campos de vigencia también mantengan el borde rojo en error */
+.campaign-field.error input[id^="campaign-validity"],
+.campaign-field.error input[id^="mixer-campaign-validity"] {
+    border-color: #F23D4F !important;
+    border-width: 1px !important;
+}
+
+.text-input::placeholder {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.date-input-container {
+    position: relative;
+    width: 320px;
+    height: 48px;
+}
+
+.date-input-container .text-input {
+    padding-right: 44px;
+    cursor: pointer;
+    width: 320px;
+    height: 48px;
+    box-sizing: border-box;
+    color: rgba(0, 0, 0, 0.55); /* Placeholder: #000000 al 55% */
+}
+
+.date-input-container .text-input:not(:placeholder-shown),
+.date-input-container .text-input.has-value {
+    color: rgba(0, 0, 0, 0.9); /* Texto con vigencia seleccionada: #000000 al 90% */
+}
+
+.calendar-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* Helper text para el input de fecha */
+.date-helper-text {
+    font-size: 14px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.55); /* Texto Helper: #000000 al 55% */
+}
+
+.date-helper-text.hidden {
+    display: none;
+}
+
+.add-campaign-container {
+    display: flex;
+    align-items: center;
+}
+
+.add-campaign-btn {
+    /* Auto layout */
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    padding: 7px 12px 7px 8px;
+    gap: 4px;
+    
+    width: 152px;
+    height: 32px;
+    
+    /* All/andes-blue-ml-150 */
+    background: rgba(65, 137, 230, 0.15);
+    border: none;
+    border-radius: 5px;
+    
+    /* Text styles */
+    color: #3483FA;
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 16px;
+    white-space: nowrap; /* Evitar que el texto vaya a 2 líneas */
+    
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-sizing: border-box;
+    
+    /* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.add-campaign-btn:hover {
+    background: rgba(65, 137, 230, 0.25);
+}
+
+.add-campaign-btn:disabled {
+    cursor: not-allowed;
+    pointer-events: none;
+    background: rgba(0, 0, 0, 0.1); /* BG: #000000 ALPHA 10% */
+    color: rgba(0, 0, 0, 0.55); /* TEXTO: #000000 ALPHA 55% */
+}
+
+.add-campaign-btn:disabled svg {
+    fill: currentColor; /* Usar color de la fuente disabled */
+}
+
+.add-campaign-btn:disabled:hover {
+    background: rgba(0, 0, 0, 0.1); /* Mantener mismo background en hover */
+}
+
+.add-campaign-btn svg {
+    flex-shrink: 0;
+    fill: currentColor; /* Usar color de la fuente para SVG con fill */
+}
+
+/* Campaign field error styles */
+.campaign-field.error .text-input {
+    border-color: #F23D4F;
+    border-width: 1px; /* Borde de 1px */
+}
+
+.campaign-field.error .form-label {
+    color: #F23D4F; /* Label color rojo */
+}
+
+.campaign-field .error-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #F23D4F;
+    font-size: 13px; /* Texto 13px */
+    line-height: 18px;
+    /* margin-top: 6px; omitido */
+}
+
+.campaign-field .error-message svg {
+    flex-shrink: 0;
+}
+
+/* Calendar Dropdown Styles */
+.calendar-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 1000;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.1);
+    padding: 30px 24px 24px;
+    width: 320px;
+    height: 356px;
+    margin-top: 8px;
+    box-sizing: border-box;
+}
+
+.calendar-dropdown.hidden {
+    display: none;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    height: 24px;
+}
+
+.calendar-nav-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.calendar-nav-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.calendar-nav-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.calendar-month-year {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+}
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0;
+    margin-bottom: 8px;
+}
+
+.weekday {
+    text-align: center;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 10px;
+    line-height: 16px;
+    color: rgba(0, 0, 0, 0.55);
+    text-transform: uppercase;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    margin: 0 auto;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px 0;
+}
+
+.calendar-day {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    line-height: 18px;
+    cursor: pointer;
+    border-radius: 16px;
+    position: relative;
+    margin: 0 auto;
+    transition: all 0.2s ease;
+}
+
+.calendar-day.other-month {
+    color: rgba(0, 0, 0, 0.25);
+    cursor: default;
+}
+
+.calendar-day.current-month {
+    color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+}
+
+.calendar-day.current-month:hover {
+    background: rgba(65, 137, 230, 0.15); /* #4189E6 alpha:15% */
+    border-radius: 16px;
+}
+
+.calendar-day.selected {
+    background: #3483FA; /* #3483FA alpha:100% */
+    color: white;
+    border-radius: 16px; /* Círculo para seleccionados */
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.calendar-day.in-range {
+    background: rgba(65, 137, 230, 0.15); /* #4189E6 alpha:15% */
+    color: rgba(0, 0, 0, 0.9);
+    border-radius: 4px; /* Cuadro para rangos intermedios */
+    width: 40px !important;
+    height: 32px !important;
+}
+
+.calendar-day.range-start {
+    background: #3483FA !important; /* #3483FA alpha:100% */
+    color: white !important;
+    border-radius: 16px !important; /* Círculo para inicio */
+    width: 32px !important;
+    height: 32px !important;
+    position: relative;
+}
+
+.calendar-day.range-start::after {
+    content: '';
+    position: absolute;
+    right: -4px;
+    top: 0;
+    height: 32px;
+    width: 20px;
+    background: rgba(65, 137, 230, 0.15); /* #4189E6 alpha:15% */
+    border-radius: 0;
+}
+
+.calendar-day.range-end {
+    background: #3483FA !important; /* #3483FA alpha:100% */
+    color: white !important;
+    border-radius: 16px !important; /* Círculo para fin */
+    width: 32px !important;
+    height: 32px !important;
+    position: relative;
+}
+
+.calendar-day.range-end::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0;
+    height: 32px;
+    width: 20px;
+    background: rgba(65, 137, 230, 0.15); /* #4189E6 alpha:15% */
+    border-radius: 0;
+}
+
+
+
+.calendar-day.selected:hover,
+.calendar-day.range-start:hover,
+.calendar-day.range-end:hover {
+    background: #3483FA !important; /* Mantener color original en hover para seleccionados */
+    color: white !important;
+    border-radius: 16px !important;
+    width: 32px !important;
+    height: 32px !important;
+}
+
+.calendar-day.in-range:hover {
+    background: rgba(65, 137, 230, 0.15) !important; /* Mantener color para rangos intermedios */
+    border-radius: 4px !important;
+    width: 40px !important;
+    height: 32px !important;
+}
+
+/* FAB */
+.fab {
+    position: fixed;
+    bottom: 24px; /* Position when footer is hidden */
+    right: 52px;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background-color: #3483FA;
+    color: white;
+    border: none;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 1000;
+    transition: all 0.3s ease;
+    overflow: visible;
+}
+
+.fab svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: all 0.3s ease;
+    position: relative;
+    z-index: 1;
+    display: block;
+    visibility: visible;
+    opacity: 1;
+}
+
+/* FAB when footer is visible */
+.fab.with-footer {
+    bottom: 109px; /* 64px footer height + 45px separation */
+}
+
+.fab:hover {
+    width: 180px;
+    border-radius: 24px;
+    padding: 0 16px;
+    justify-content: flex-start;
+    gap: 8px;
+    background-color: #2968C8;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.fab:hover svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.fab:hover::after {
+    content: 'Asistente virtual';
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    opacity: 1;
+    transition: opacity 0.3s ease;
+}
+
+.fab::after {
+    content: 'Asistente virtual';
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    color: #FFFFFF;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    position: absolute;
+    left: 50px;
+    pointer-events: none;
+}
+
+/* Form indicator styles */
+.form-indicator {
+    margin-bottom: 12px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.55);
+    display: none; /* Hidden by default */
+}
+
+.provider-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.provider-main-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+}
+
+.provider-header {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.provider-header h2 {
+    margin: 0;
+}
+
+/* Footer */
+.page-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background-color: #fff;
+    box-shadow: 0 -1px 2px rgba(0,0,0,0.12);
+    z-index: 1000;
+    display: none; /* Hidden by default - reactive to modifications */
+}
+
+.footer-content {
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 32px;
+    box-sizing: border-box;
+}
+
+.footer-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Proxima Nova', sans-serif;
+}
+
+.footer-info .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #3483FA;
+    flex-shrink: 0;
+}
+
+.footer-actions {
+    display: flex;
+    gap: 16px;
+}
+
+
+
+/* General classes */
+.hidden {
+    display: none !important;
+}
+
+.semi-transparent {
+    opacity: 0.5 !important;
+    pointer-events: none;
+    transition: opacity 0.1s ease;
+}
+
+.processing {
+    opacity: 0.5;
+    pointer-events: none;
+    position: relative;
+    transition: opacity 0.3s ease;
+}
+
+.processing::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+    background-image: url("data:image/svg+xml,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cg clip-path='url(%23clip0_5762_192367)'%3E%3Cg clip-path='url(%23clip1_5762_192367)'%3E%3Cg clip-path='url(%23clip2_5762_192367)'%3E%3Cpath d='M3.47631 8.69315C4.43587 7.04843 5.70998 5.60881 7.2259 4.45649C8.74183 3.30418 10.4699 2.46173 12.3114 1.97724C14.1529 1.49276 16.0718 1.37573 17.9585 1.63284C19.8452 1.88995 21.6628 2.51616 23.3076 3.47572C24.9523 4.43527 26.3919 5.70939 27.5442 7.22531C28.6965 8.74123 29.539 10.4693 30.0235 12.3108C30.5079 14.1523 30.625 16.0712 30.3679 17.9579C30.1108 19.8446 29.4845 21.6622 28.525 23.307' stroke='%233483FA' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3Cg clip-path='url(%23clip3_5762_192367)'%3E%3Cpath d='M10.651 2.52317C12.4208 1.8207 14.3117 1.47372 16.2157 1.50202C18.1196 1.53033 19.9994 1.93336 21.7476 2.68813C23.4958 3.44289 25.0782 4.53459 26.4045 5.90091C27.7308 7.26722 28.775 8.88139 29.4774 10.6512C30.1799 12.4211 30.5269 14.312 30.4986 16.2159C30.4703 18.1199 30.0672 19.9996 29.3125 21.7478C28.5577 23.496 27.466 25.0785 26.0997 26.4047C24.7334 27.731 23.1192 28.7752 21.3493 29.4777' stroke='%233483FA' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3Cpath d='M2.1104 11.8354C2.45972 10.6703 2.95427 9.5538 3.58237 8.51217' stroke='%233483FA' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M23.684 28.297C22.3936 29.1033 20.9844 29.7015 19.508 30.0696' stroke='%233483FA' stroke-width='3' stroke-linecap='round'/%3E%3C/g%3E%3C/g%3E%3Cdefs%3E%3CclipPath id='clip0_5762_192367'%3E%3Crect width='32' height='32' fill='white'/%3E%3C/clipPath%3E%3CclipPath id='clip1_5762_192367'%3E%3Crect width='32' height='32' fill='white'/%3E%3C/clipPath%3E%3CclipPath id='clip2_5762_192367'%3E%3Crect width='16' height='32' fill='white' transform='translate(17.1172 31.9609) rotate(176)'/%3E%3C/clipPath%3E%3CclipPath id='clip3_5762_192367'%3E%3Crect width='16' height='32' fill='white' transform='translate(33.0781 30.8447) rotate(176)'/%3E%3C/clipPath%3E%3C/defs%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+    animation: spin 1s linear infinite;
+    z-index: 1000;
+    opacity: 1;
+}
+
+@keyframes spin {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* --- Styles for Projections Table (index.html) --- */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 0px 24px 0;
+    box-sizing: border-box;
+}
+
+.toolbar-left, .toolbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Exact 16px gap between toolbar elements */
+}
+
+.search-bar {
+    /* Bulk Search - Figma Design */
+    width: 320px;
+    max-width: 320px;
+    height: 100%;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 4px;
+    display: inline-flex;
+    
+    /* Inside auto layout */
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+    position: relative; /* Necesario para el posicionamiento absoluto del dropdown */
+}
+
+/* Regla global para eliminar TODAS las transiciones del buscador */
+.search-bar .bulk-search-input,
+.search-bar .bulk-search-input *,
+.search-bar .bulk-search-input::before,
+.search-bar .bulk-search-input::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+.search-bar .bulk-search-input {
+    /* Input container - Ajustes específicos aplicados */
+    align-self: stretch;
+    width: 320px;
+    height: 32px;
+    max-width: 320px;
+    min-height: 32px;
+    padding: 0;
+    position: relative !important;
+    background: white;
+    border-radius: 24px;
+    border: 1px solid rgba(0,0,0,0.25);
+    justify-content: flex-start;
+    align-items: center;
+    gap: 4px;
+    display: inline-flex;
+    box-sizing: border-box;
+    opacity: 1;
+    transform: rotate(0deg);
+}
+
+/* Estado de error del buscador - basado en diseño de Figma */
+.search-bar .bulk-search-input[data-state="error"] {
+    border: 2px solid #F23D4F !important;
+    outline: none;
+}
+
+/* Prioridad del error sobre focus - solo mostrar borde rojo cuando hay error */
+.search-bar .bulk-search-input[data-state="error"]:focus-within,
+.search-bar .bulk-search-input[data-state="error"][data-state="focus"],
+.search-bar .bulk-search-input[data-state="error"]:has(input:focus) {
+    border: 2px solid #F23D4F !important;
+    outline: none !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+.search-bar .search-icon {
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0;
+    position: absolute !important;
+    left: 12px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    z-index: 10 !important;
+    pointer-events: none;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+/* Regla más específica para el icono de búsqueda */
+.search-bar .bulk-search-input .search-icon {
+    position: absolute !important;
+    left: 12px !important;
+    top: 8px !important;
+    transform: none !important;
+    z-index: 10 !important;
+}
+
+.search-bar input {
+    flex: 1 1 0;
+    height: 24px;
+    justify-content: center;
+    display: flex;
+    flex-direction: column;
+    color: rgba(0, 0, 0, 0.90); /* Color #000000 al 90% como solicitaste */
+    font-size: 14px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 400;
+    line-height: 18px;
+    word-wrap: break-word;
+    border: none !important;
+    background: transparent;
+    padding: 0 12px 0 40px;
+    outline: none !important;
+    min-width: 0;
+    box-shadow: none !important;
+}
+
+/* Estado Default - placeholder gris */
+.search-bar input::placeholder {
+    color: rgba(0,0,0,0.55);
+    font-size: 14px;
+}
+
+/* Estado Default */
+.search-bar .bulk-search-input[data-state="default"] {
+    border: 1px solid rgba(0,0,0,0.25) !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+.search-bar .bulk-search-input[data-state="default"]:hover {
+    border: 1px solid rgba(0,0,0,0.35) !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Estado Focus - Prioridad máxima para respuesta inmediata */
+.search-bar .bulk-search-input:focus-within,
+.search-bar .bulk-search-input[data-state="focus"] {
+    border: 2px solid #3483FA !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Forzar focus inmediato en el contenedor cuando el input tiene focus */
+.search-bar .bulk-search-input:has(input:focus) {
+    border: 2px solid #3483FA !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Estado Typing - con contenido */
+.search-bar .bulk-search-input[data-state="typing"] {
+    border: 1px solid rgba(0,0,0,0.25) !important;
+    transition: none !important;
+    animation: none !important;
+}
+
+/* Mensaje de error del buscador - basado en diseño de Figma */
+.bulk-search-error {
+    align-self: stretch;
+    padding-left: 6px;
+    padding-right: 6px;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 6px;
+    display: inline-flex;
+}
+
+.bulk-search-error .error-icon {
+    width: 12px;
+    height: 12px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Botón X para limpiar búsqueda */
+.bulk-search-input .close-button {
+    position: absolute;
+    right: 10px; /* Distancia con el borde final del buscador */
+    top: 8px; /* Centrado exacto: (32px altura total - 16px botón) / 2 = 8px */
+    width: 16px;
+    height: 16px;
+    padding: 0; /* Sin padding para mejor alineación */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: none !important; /* Oculto por defecto - usar !important para sobrescribir inline */
+    align-items: center;
+    justify-content: center;
+    z-index: 10; /* Asegurar que esté por encima del contenido */
+}
+
+
+/* Mostrar botón X cuando hay contenido */
+.bulk-search-input .close-button.show {
+    display: flex !important;
+}
+
+/* Ajustar padding del input cuando el botón X está visible */
+.bulk-search-input:has(.close-button.show) input,
+.bulk-search-input[data-state="typing"] input {
+    padding: 0 34px 0 40px !important; /* Espacio para el botón X: 16px (botón) + 8px (distancia) + 10px (margen derecho) + 40px izquierdo para icono */
+}
+
+/* Sin padding extra cuando el botón X no está visible */
+.bulk-search-input[data-state="default"] input {
+    padding: 0 12px 0 40px !important; /* Mantener padding izquierdo para el icono */
+}
+
+.bulk-search-input .close-button:hover {
+    opacity: 0.7;
+}
+
+.bulk-search-input .close-button svg {
+    width: 16px;
+    height: 16px;
+    display: block;
+    margin: 0 auto;
+    vertical-align: middle;
+}
+
+/* Input "Agregar más" al lado derecho del último tag */
+.add-more-text {
+    flex: 0 0 auto; /* No crecer, no encogerse, tamaño automático */
+    display: inline-flex;
+    align-items: center;
+}
+
+.add-more-text .dropdown-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+    font-family: 'Proxima Nova', sans-serif;
+    color: rgba(0, 0, 0, 0.55);
+    padding: 0;
+    min-width: 80px; /* Ancho mínimo para el placeholder */
+}
+
+/* Mensaje de SKUs no encontrados - basado en diseño de Figma */
+.bulk-search-not-found-message {
+    margin-bottom: 20px; /* Distancia de 20px hacia el header de la tabla */
+    width: 100%;
+    position: relative;
+    z-index: 100; /* Reducido para que no pase por encima del navbar */
+}
+
+.message-container {
+    background: rgba(0, 0, 0, 0.04);
+    border-radius: 6px;
+    display: flex;
+    align-items: stretch;
+    overflow: hidden;
+    min-height: 48px;
+}
+
+.message-pipe {
+    background: #FF7733;
+    width: 4px;
+    flex-shrink: 0;
+}
+
+.message-content {
+    flex: 1;
+    padding-top: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+    padding-left: 12px; /* 12px padding izquierdo específico */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.message-body {
+    display: flex;
+    align-items: flex-start; /* Alinear icono arriba */
+    gap: 16px;
+    width: 100%;
+}
+
+.message-icon {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.message-expandable {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.message-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: fit-content; /* Ancho ajustado al contenido para que el botón quede junto al título */
+    justify-content: flex-start; /* Ambos elementos juntos hacia la izquierda */
+}
+
+.message-text {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+    flex: 1;
+}
+
+.message-show-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.message-show-btn span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: #3483FA;
+}
+
+.message-show-btn:hover {
+    opacity: 0.8;
+}
+
+.message-close-btn {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    margin-left: 8px;
+}
+
+.message-close-btn:hover {
+    opacity: 0.7;
+}
+
+.bulk-search-error .error-message {
+    flex: 1 1 0;
+    color: #F23D4F;
+    font-size: 13px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    line-height: 18px;
+    word-wrap: break-word;
+}
+
+/* Dropdown de tags para búsquedas previas - Directrices específicas aplicadas */
+.tags-menu {
+    background: white;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column; /* Flow: Vertical */
+    align-items: flex-start;
+    justify-content: flex-start;
+    overflow: hidden;
+    position: absolute;
+    top: -12px; /* Encima del buscador con -12px en el eje Y */
+    right: -266px; /* Ajustado para mantener la misma alineación con 480px de ancho */
+    border-radius: 6px; /* Radius: 6px */
+    box-shadow: 0px 6px 16px 0px rgba(0,0,0,0.1);
+    width: 480px; /* Width: 480px */
+    height: auto; /* Altura automática que puede crecer */
+    max-height: 252px; /* Height: 252px máximo */
+    z-index: 1000;
+}
+
+.tags-container {
+    background: white;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    max-height: 220px; /* Ajustado para 252px total menos padding (16px * 2) */
+    overflow-x: hidden;
+    overflow-y: auto; /* Scroll vertical cuando sea necesario */
+    padding: 16px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+.tags-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+}
+
+/* Tag individual */
+.search-tag {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.search-tag .tag-content {
+    box-sizing: border-box;
+    display: flex;
+    gap: 2px;
+    height: 24px;
+    align-items: center;
+    justify-content: flex-start;
+    padding-left: 8px;
+    padding-right: 4px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+    position: relative;
+    border-radius: 56px;
+    flex-shrink: 0;
+    border: 1.2px solid rgba(0,0,0,0.25);
+}
+
+.search-tag .tag-text {
+    display: flex;
+    flex-direction: column;
+    font-family: 'Proxima Nova', sans-serif;
+    justify-content: center;
+    font-size: 12px;
+    color: rgba(0,0,0,0.9);
+    white-space: nowrap;
+    line-height: 15px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.search-tag .tag-close {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Tag con error - estilos especiales aplicados al contenedor interior */
+.search-tag.error .tag-content {
+    background-color: rgba(242, 61, 79, 0.1); /* #F23D4F con 10% alpha */
+    border: 1.2px solid #D12244; /* Mismo grosor que el borde original */
+}
+
+.search-tag.error .tag-text {
+    color: #D12244; /* Mismo color del borde */
+}
+
+.search-tag.error .tag-close {
+    color: #D12244; /* Mismo color del borde */
+    opacity: 1;
+}
+
+.search-tag.error .tag-close svg {
+    fill: #D12244 !important; /* Forzar color del SVG */
+    stroke: #D12244 !important; /* Sobrescribir el stroke hardcodeado */
+}
+
+.search-tag.error .tag-close svg path {
+    stroke: #D12244 !important; /* Específicamente para el path del SVG */
+}
+
+.search-tag.error .tag-close:hover {
+    opacity: 0.8;
+    background-color: rgba(209, 34, 68, 0.1); /* Hover sutil con el color del borde */
+    border-radius: 2px;
+}
+
+/* Mensaje de error en el dropdown */
+.tags-error-message {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 16px;
+    border-top: 1px solid rgba(0,0,0,0.07);
+    background: white;
+    flex-shrink: 0;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tags-error-message .error-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.tags-error-message .error-text {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600; /* Semibold */
+    font-size: 13px;
+    line-height: 18px;
+    color: #F23D4F;
+    flex-grow: 1;
+    min-width: 0;
+}
+
+/* Contenedor para input del dropdown */
+.add-more-text {
+    box-sizing: border-box;
+    display: flex;
+    height: 24px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 2px;
+    position: relative;
+    flex-shrink: 0;
+}
+
+/* Input para escribir en el dropdown */
+.dropdown-input {
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    color: rgba(0,0,0,0.9);
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+.dropdown-input::placeholder {
+    color: rgba(0,0,0,0.55);
+    font-size: 14px;
+}
+
+.add-more-text span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    color: rgba(0,0,0,0.55);
+    white-space: nowrap;
+    line-height: 18px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    position: relative;
+    flex-shrink: 0;
+}
+
+.cursor-line {
+    position: absolute;
+    background: rgba(0,0,0,0.55);
+    height: 18px;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1px;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+/* Botones del dropdown */
+.tags-buttons {
+    background: white;
+    box-sizing: border-box;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 16px;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
+    border-top: 1px solid rgba(0,0,0,0.07);
+}
+
+.tags-search-btn {
+    background: #3483fa;
+    box-sizing: border-box;
+    display: flex;
+    gap: 10px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 9px 12px 7px 12px;
+    position: relative;
+    border-radius: 5px;
+    flex-shrink: 0;
+    border: none;
+    cursor: pointer;
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: white;
+    line-height: 16px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tags-clear-btn {
+    box-sizing: border-box;
+    display: flex;
+    gap: 10px;
+    height: 32px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: 9px 12px 7px 12px;
+    position: relative;
+    border-radius: 5px;
+    flex-shrink: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    color: #3483fa;
+    line-height: 16px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.tags-search-btn:hover {
+    background: #2968c8;
+}
+
+.tags-clear-btn:hover {
+    background: rgba(52, 131, 250, 0.1);
+}
+
+/* Contador de resultados de búsqueda */
+.search-results-counter {
+    width: 100%;
+    padding: 12px 0;
+    margin-bottom: 16px;
+}
+
+.search-results-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    color: rgba(0,0,0,0.7);
+}
+
+.results-count {
+    font-weight: 600;
+    color: rgba(0,0,0,0.9);
+}
+
+.search-terms {
+    color: rgba(0,0,0,0.55);
+}
+
+.clear-search-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    background: transparent;
+    border: none;
+    color: rgba(0,0,0,0.55);
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    margin-left: auto;
+    transition: background-color 0.2s ease;
+}
+
+.clear-search-btn:hover {
+    background: rgba(0,0,0,0.05);
+    color: rgba(0,0,0,0.7);
+}
+
+.clear-search-btn svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.search-bar .bulk-search-input[data-state="typing"] input {
+    color: rgba(0,0,0,0.9);
+    padding: 0 34px 0 40px !important; /* Asegurar padding correcto en estado typing */
+}
+
+/* Mostrar botón close solo en estado typing */
+.search-bar .bulk-search-input[data-state="typing"] .close-button {
+    display: flex !important;
+}
+
+/* SKU Dropdown */
+.search-bar .sku-dropdown {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 0 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: 'Proxima Nova', sans-serif;
+    color: rgba(0,0,0,0.9);
+    line-height: 18px;
+    flex-shrink: 0;
+    height: 100%;
+}
+
+.search-bar .sku-dropdown span {
+    font-weight: 500;
+}
+
+.search-bar .sku-dropdown svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+/* SKU Dropdown Menu */
+.search-bar {
+    position: relative;
+    z-index: 10000; /* Asegurar que el contenedor padre tenga z-index alto */
+}
+
+.sku-dropdown-menu {
+    position: fixed; /* Fixed para escapar del contexto de apilamiento */
+    /* top y left se establecen dinámicamente por JavaScript */
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.1);
+    z-index: 99999; /* Z-index súper alto */
+    min-width: 180px;
+    padding: 4px 0;
+}
+
+.dropdown-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 48px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border-radius: 4px;
+    margin: 0 2px;
+}
+
+.dropdown-option:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-option:hover .option-content span {
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 500;
+}
+
+.option-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    flex: 1;
+    padding: 14px 16px;
+    gap: 3px;
+}
+
+.option-content span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.dropdown-option.active {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dropdown-option.active .option-content span {
+    font-weight: 600;
+    color: #3483fa;
+}
+
+/* Hover sobre opción activa */
+.dropdown-option.active:hover {
+    background-color: rgba(0, 0, 0, 0.08);
+}
+
+.option-indicator {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 2px;
+    background-color: #3483fa;
+    border-radius: 2px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.dropdown-option.active .option-indicator {
+    opacity: 1;
+}
+
+/* Divider */
+.search-bar .divider {
+    width: 1px;
+    height: 24px;
+    background-color: rgba(0,0,0,0.1);
+    flex-shrink: 0;
+}
+
+/* Close button - Ajustado para width 320px */
+.search-bar .close-button {
+    width: 16px;
+    height: 16px;
+    right: 10px;
+    top: 8px;
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.filter-button {
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 7px 12px 7px 8px;
+    height: 32px;
+    transition: background-color 0.2s ease;
+    gap: 4px;
+}
+
+.icon-button {
+    background-color: transparent;
+    border: 1px solid rgba(0,0,0,0.25);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 7px 12px 7px 8px;
+    height: 32px;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    gap: 4px;
+}
+
+.filter-button:hover {
+    background-color: #E8E8E8;
+}
+
+.icon-button:hover {
+    background-color: rgba(0,0,0,0.05);
+    border-color: rgba(0,0,0,0.35);
+}
+
+.filter-button span {
+    font-size: 14px;
+    font-weight: 400;
+    color: #333333;
+    line-height: 16px;
+}
+
+.icon-button {
+    padding: 8px;
+}
+
+/* Modify Bulk Button Container */
+.modify-bulk-container {
+    position: relative;
+    display: inline-block;
+}
+
+/* Modify Bulk Button */
+.modify-bulk-button {
+    background-color: rgba(65, 137, 230, 0.15);
+    border: none;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 8px 8px 8px 12px;
+    height: 32px;
+    gap: 4px;
+    transition: background-color 0.2s ease;
+}
+
+.modify-bulk-button:hover {
+    background-color: rgba(65, 137, 230, 0.2);
+}
+
+/* Chevron rotation when dropdown is open */
+.modify-bulk-button svg {
+    transition: transform 0.2s ease;
+}
+
+.modify-bulk-button.active svg {
+    transform: rotate(180deg);
+}
+
+.modify-bulk-button span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #3483FA;
+    line-height: 16px;
+    white-space: nowrap;
+}
+
+/* Modify Bulk Dropdown */
+.modify-bulk-dropdown {
+    position: absolute;
+    top: calc(100% + 4px);
+    right: 0;
+    background: #FFFFFF;
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0,0,0,0.1);
+    padding: 4px 0;
+    z-index: 1000000 !important; /* Very high z-index to appear above all table elements */
+    width: 207px; /* Exact width as specified */
+}
+
+/* Dropdown Options */
+.modify-bulk-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 14px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    height: 48px; /* Match 'Crear proyección' dropdown height */
+    box-sizing: border-box;
+}
+
+.modify-bulk-option:hover {
+    background-color: #f5f5f5; /* Match 'Crear proyección' dropdown hover */
+}
+
+/* Option Icon */
+.modify-bulk-option .option-icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 12px; /* Exact 12px spacing between icon and text */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0; /* Prevent icon from shrinking */
+}
+
+/* Option Content */
+.modify-bulk-option .option-content {
+    flex: 1;
+    margin: 0; /* Remove any default margin */
+    padding: 0; /* Remove any default padding */
+}
+
+.modify-bulk-option .option-text {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+    margin: 0; /* Remove any default margin */
+    padding: 0; /* Remove any default padding */
+}
+
+/* Active option (Descargar planilla) */
+.modify-bulk-option.active .option-text {
+    font-weight: 600;
+    color: #3483FA;
+}
+
+/* Blue pipe for active option */
+.modify-bulk-option .option-pipe {
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 2px;
+    background-color: #3483FA;
+    border-radius: 2px;
+    display: none;
+}
+
+.modify-bulk-option.active .option-pipe {
+    display: block;
+}
+
+/* ========== DOWNLOAD DIMMER STYLES ========== */
+
+.download-dimmer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.8); /* #000000 with 80% alpha */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999999; /* Very high z-index to appear above everything */
+}
+
+.download-modal {
+    background-color: #FFFFFF;
+    border-radius: 12px;
+    width: 480px; /* Exact width */
+    height: 296px; /* Exact height */
+    padding: 30px 32px 32px 32px; /* Top: 30px, Sides: 32px, Bottom: 32px */
+    text-align: center;
+    box-shadow: 0px 8px 24px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between; /* Distribute content evenly */
+    box-sizing: border-box;
+    position: relative; /* For absolute positioning of close button */
+}
+
+/* Modal Close Button */
+.modal-close-btn {
+    position: absolute;
+    top: 16px; /* 16px from top */
+    right: 16px; /* 16px from right */
+    width: 16px; /* Exact 16px width */
+    height: 16px; /* Exact 16px height */
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+    z-index: 1; /* Above other modal content */
+    box-sizing: border-box; /* Ensure exact sizing */
+}
+
+.modal-close-btn svg {
+    width: 16px; /* Exact 16px SVG width */
+    height: 16px; /* Exact 16px SVG height */
+    display: block;
+}
+
+.modal-close-btn:hover {
+    opacity: 0.7;
+}
+
+.modal-close-btn:active {
+    opacity: 0.5;
+}
+
+.download-spinner {
+    width: 64px; /* New spinner size */
+    height: 64px;
+}
+
+.download-spinner svg {
+    width: 100%;
+    height: 100%;
+    animation: rotate 2s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.download-message {
+    margin: 0;
+}
+
+.download-message h3 {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 28px;
+    color: rgba(0, 0, 0, 0.9);
+    margin: 0;
+}
+
+.download-body-text {
+    margin: 0;
+}
+
+.download-body-text p {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px; /* Changed from 16px to 14px */
+    font-weight: 400; /* Regular */
+    line-height: 20px; /* Adjusted for new font size */
+    color: rgba(0, 0, 0, 0.45); /* #000000 with 45% alpha */
+    margin: 0;
+}
+
+.download-body-text p strong {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.45); /* Same color as regular text */
+}
+
+/* Andes Transparent Button without border */
+.email-notification-btn {
+    background: transparent;
+    border: none; /* Removed blue border */
+    border-radius: 6px;
+    padding: 12px 24px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    color: #3483FA;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    min-width: 200px;
+}
+
+.email-notification-btn:hover {
+    background-color: rgba(52, 131, 250, 0.05);
+    color: #2968C8;
+}
+
+.email-notification-btn:active {
+    background-color: rgba(52, 131, 250, 0.1);
+    transform: translateY(1px);
+}
+
+/* ========== DOWNLOAD SUCCESS SNACKBAR ========== */
+
+.download-snackbar {
+    position: fixed;
+    bottom: 32px; /* Match listado design - 32px from bottom */
+    left: 50%;
+    transform: translateX(-50%) translateY(100px); /* Initially hidden below viewport */
+    background-color: #1A1A1A; /* Keep our dark background */
+    color: white;
+    padding: 22px 24px; /* Match listado padding */
+    border-radius: 6px; /* Match listado border-radius */
+    box-shadow: 0px 6px 16px 0px rgba(0,0,0,0.1); /* Match listado shadow */
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    width: 600px; /* Match listado width */
+    text-align: left; /* Match listado text alignment */
+    z-index: 1000;
+    transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+    opacity: 0;
+}
+
+.download-snackbar.show {
+    transform: translateX(-50%) translateY(0); /* Slide up to visible position */
+    opacity: 1;
+}
+
+/* Responsive design matching listado */
+@media (max-width: 768px) {
+    .download-snackbar {
+        width: calc(100% - 32px);
+        left: 16px;
+        transform: translateY(100px);
+        bottom: 16px;
+    }
+    
+    .download-snackbar.show {
+        transform: translateY(0);
+    }
+}
+
+/* ========== PRODUCT FILTER MODAL ========== */
+
+.filter-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000000;
+}
+
+.filter-modal {
+    background: #FFFFFF;
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.1);
+    width: 800px;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+.filter-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 45px 48px 12px 48px;
+}
+
+.filter-title {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 30px;
+    color: rgba(0, 0, 0, 0.9);
+    margin: 0;
+}
+
+.filter-close-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.2s ease;
+}
+
+.filter-close-btn:hover {
+    opacity: 0.7;
+}
+
+.filter-content {
+    padding: 36px 48px 48px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.filter-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-row {
+    display: flex;
+    align-items: center;
+    gap: 104px;
+}
+
+.filter-label {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+    width: 75px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.filter-multiselect {
+    position: relative;
+    width: 78%;
+}
+
+.multiselect-trigger {
+    width: 100%;
+    height: 48px;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    padding: 14px 8px 14px 14px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.55);
+    cursor: pointer;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s ease;
+}
+
+.multiselect-trigger:hover {
+    border-color: rgba(0, 0, 0, 0.9);
+}
+
+.multiselect-trigger:focus {
+    outline: none;
+    border: 2px solid #3483FA;
+    padding: 13px 7px 13px 13px; /* Reducir 1px para compensar borde extra */
+}
+
+.multiselect-trigger.active {
+    border: 2px solid #3483FA;
+    padding: 13px 7px 13px 13px; /* Reducir 1px para compensar borde extra */
+}
+
+.multiselect-tags {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 6px;
+    align-items: center;
+}
+
+.multiselect-tags .tag {
+    background-color: #fff;
+    border: 1.2px solid rgba(0,0,0,0.25);
+    border-radius: 56px;
+    padding: 4px 6px 4px 10px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.multiselect-tags .tag .tag-text {
+    color: rgba(0,0,0,0.9);
+    font-family: 'Proxima Nova', sans-serif;
+}
+
+.multiselect-tags .tag .tag-close {
+    position: relative;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 1;
+}
+
+.multiselect-tags .tag .tag-close:hover {
+    opacity: 0.8;
+}
+
+.multiselect-tags .tag .tag-close svg {
+    width: 16px;
+    height: 16px;
+}
+
+.multiselect-tags .tag .tag-close:hover svg path {
+    stroke: rgba(0,0,0,0.9);
+}
+
+.multiselect-tags .more-tags {
+    background-color: #f5f5f5;
+    border: 1.2px solid rgba(0,0,0,0.25);
+    border-radius: 56px;
+    padding: 4px 8px;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+    color: rgba(0,0,0,0.9);
+    font-family: 'Proxima Nova', sans-serif;
+}
+
+.multiselect-text {
+    flex: 1;
+    text-align: left;
+}
+
+.dropdown-arrow {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.2s ease;
+}
+
+.multiselect-trigger.active .dropdown-arrow {
+    transform: rotate(180deg);
+}
+
+.multiselect-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 6px;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-top: 4px;
+    display: none;
+}
+
+.multiselect-dropdown.show {
+    display: block;
+}
+
+.multiselect-option {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+    box-sizing: border-box;
+    background-color: transparent;
+}
+
+.multiselect-option:hover {
+    background-color: #f5f5f5 !important;
+    transition: background-color 0.2s ease;
+}
+
+.multiselect-option input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    margin: 0 12px 0 0;
+    flex-shrink: 0;
+}
+
+.multiselect-option input[type="checkbox"]:checked {
+    background: #3483FA;
+    border-color: #3483FA;
+}
+
+.multiselect-option input[type="checkbox"]:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 7px;
+    background-image: url("data:image/svg+xml,%3Csvg width='9' height='7' viewBox='0 0 9 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.31706 6.63398L0.683055 4L1.39716 3.28589L3.31706 5.20579L7.60284 0.919922L8.31695 1.63403L3.31706 6.63398Z' fill='white'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.multiselect-option label {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+    margin: 0;
+    flex: 1;
+}
+
+.filter-divider {
+    height: 1px;
+    background: rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.filter-checkboxes {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    width: 320px;
+}
+
+.checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.filter-checkbox {
+    width: 16px;
+    height: 16px;
+    appearance: none;
+    background: #3483FA;
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    margin: 0;
+}
+
+.filter-checkbox:checked {
+    background: #3483FA;
+}
+
+.filter-checkbox:checked::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: 9px;
+    height: 7px;
+    background-image: url("data:image/svg+xml,%3Csvg width='9' height='7' viewBox='0 0 9 7' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.31706 6.63398L0.683055 4L1.39716 3.28589L3.31706 5.20579L7.60284 0.919922L8.31695 1.63403L3.31706 6.63398Z' fill='white'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: center;
+}
+
+.filter-checkbox:not(:checked) {
+    background: transparent;
+    border: 1px solid rgba(0, 0, 0, 0.25);
+}
+
+.checkbox-label {
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 18px;
+    color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+    margin: 0;
+}
+
+.filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 48px 48px 48px;
+}
+
+.filter-btn {
+    height: 48px;
+    border-radius: 6px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    border: none;
+    padding: 6px 12px;
+    box-sizing: border-box;
+}
+
+.filter-btn.primary {
+    background: #3483FA;
+    color: #FFFFFF;
+    min-width: 112px;
+}
+
+.filter-btn.primary:hover {
+    background: #2968C8;
+}
+
+.filter-btn.primary:active {
+    background: #1F4E96;
+}
+
+.filter-btn.secondary {
+    background: transparent;
+    color: #3483FA;
+    min-width: 137px;
+    border: none;
+}
+
+.filter-btn.secondary:hover {
+    background: rgba(65, 137, 230, 0.15);
+}
+
+.filter-btn.secondary:active {
+    background: rgba(65, 137, 230, 0.25);
+}
+
+.projections-container {
+    width: 100%;
+    max-width: none;
+}
+
+/* First Party Table Container - Based on SCSS styles */
+.table-container {
+    width: 100vw;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    overflow-x: auto;
+    overflow-y: auto;
+    max-height: 70vh; /* Altura máxima para permitir scroll vertical */
+    border: 1px solid rgb(244 244 244 / 95.1%); /* --border from SCSS */
+    /* Ensure sticky positioning works within this container */
+    contain: none;
+    will-change: scroll-position;
+    /* Ocultar scrollbars pero mantener funcionalidad de scroll */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+}
+
+/* Ocultar scrollbars en WebKit browsers (Chrome, Safari) */
+.table-container::-webkit-scrollbar {
+    display: none;
+}
+
+
+
+/* Apply first-party-table-container class to our table */
+.first-party-table-container .projections-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    position: relative; /* Enable z-index stacking */
+    border-spacing: 0; /* Force zero spacing to avoid rounding issues */
+    /* Ensure proper stacking context for sticky elements */
+    isolation: isolate;
+    table-layout: auto !important; /* Allow columns to expand dynamically */
+}
+
+.projections-table th, .projections-table td {
+    border: 1px solid #ededed;
+    text-align: left;
+    font-size: 14px;
+    vertical-align: middle;
+    padding: 0 24px;
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+}
+
+/* Force forecast data cells to be exactly 152px */
+.projections-table tbody td {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    padding: 0 24px !important;
+}
+
+/* Specifically target forecast input cells (Promedio, Mínimo, Máximo) */
+.projections-table tbody td:has(.forecast-input) {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    box-sizing: border-box !important;
+}
+
+/* Alternative selector for broader browser support */
+.projections-table tbody td .forecast-input {
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+/* Force parent td of forecast inputs to be 152px */
+.projections-table td.--border:has(input.forecast-input) {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+}
+
+/* Ultra-specific targeting of forecast data cells by their input attributes */
+.projections-table tbody tr td:has(input[data-type="avg"]),
+.projections-table tbody tr td:has(input[data-type="min"]),
+.projections-table tbody tr td:has(input[data-type="max"]) {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    box-sizing: border-box !important;
+    flex: 0 0 152px !important;
+}
+
+
+
+/* Nuclear option: Force ALL cells in table to be 152px width and proper row height */
+.projections-table tbody tr td {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+/* =================== UNIDADES DISPONIBLES DATA CELLS =================== */
+
+/* Add right border to last unidades disponibles cell (Solicitadas sin envío) */
+.projections-table tbody tr td.unidades-solicitadas-cell {
+    border-right: 1px solid #BFBFBF !important;
+}
+
+/* =================== PURCHASE PROJECTION DATA CELLS =================== */
+
+/* Purchase Suggested cells (Compra sugerida) - 153px */
+.projections-table tbody tr td.purchase-suggested-cell {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+/* Purchase From cells (Desde) - 153px */
+.projections-table tbody tr td.purchase-from-cell {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+/* Purchase To cells (Hasta) - 153px */
+.projections-table tbody tr td.purchase-to-cell {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    vertical-align: middle !important;
+}
+
+/* Purchase Days cells (Días) - 153px */
+.projections-table tbody tr td.purchase-days-cell {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+/* Purchase Supplier cells (Proveedor) - 160px */
+.projections-table tbody tr td.purchase-supplier-cell {
+    width: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+/* Purchase Leadtime cells (Leadtime) - 153px */
+.projections-table tbody tr td.purchase-leadtime-cell {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    border-right: 1px solid #BFBFBF !important;
+}
+
+/* Remove right border from first block's leadtime (next to bloqueo de compra) */
+.projections-table tbody tr td.purchase-leadtime-cell:first-of-type {
+    border-right: none !important;
+}
+
+/* Purchase Block cells (Bloqueo de compra) - 216px (only first block) */
+.projections-table tbody tr td.purchase-block-cell {
+    width: 216px !important;
+    min-width: 216px !important;
+    max-width: 216px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    text-align: left !important;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    vertical-align: middle !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    line-height: 1.2 !important;
+    font-size: 14px !important;
+}
+
+/* Purchase input styling */
+.projections-table .purchase-input {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+}
+
+/* Add right border to end of each purchase projection block */
+/* Block 1 ends with purchase-block-cell (has 7 columns total) */
+.projections-table tbody tr td.purchase-block-cell {
+    border-right: 1px solid #BFBFBF !important;
+}
+
+/* Blocks 2, 3, 4 end with purchase-leadtime-cell which already have border-right from their base rule */
+
+/* =================== SPECIFIC COLUMN WIDTHS =================== */
+
+/* Columns that need 168px width */
+.projections-table tbody tr td.vertical-cell,
+.projections-table tbody tr td.domain-cell,
+.projections-table tbody tr td.category-cell {
+    width: 168px !important;
+    min-width: 168px !important;
+    max-width: 168px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    padding: 0 24px !important;
+}
+
+/* Allow text wrapping in vertical cells for long text */
+.projections-table tbody tr td.vertical-cell {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    vertical-align: middle !important;
+    line-height: 1.3 !important;
+}
+
+/* Columns that need 128px width */
+.projections-table tbody tr td.material-htt-cell {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    padding: 0 24px !important;
+}
+
+.projections-table tbody tr td.buybox-status-cell {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    font-size: 14px !important;
+    font-weight: 600 !important; /* semibold */
+}
+
+/* Estado Ganando - Verde */
+.projections-table tbody tr td.buybox-status-cell.status-ganando {
+    color: #00A650 !important;
+}
+
+/* Estado Perdiendo - Rojo */
+.projections-table tbody tr td.buybox-status-cell.status-perdiendo {
+    color: #F23D4F !important;
+}
+
+/* Estado vacío - Solo guión */
+.projections-table tbody tr td.buybox-status-cell:empty::before,
+.projections-table tbody tr td.buybox-status-cell.status-empty::before {
+    content: "–";
+    color: rgba(0,0,0,0.9) !important;
+    text-align: left;
+}
+
+.projections-table tbody tr td.buybox-status-cell.status-empty {
+    color: rgba(0,0,0,0.9) !important;
+}
+
+/* Lost Buy Box cells - 128px width each */
+.projections-table tbody tr td.lost-buybox-7d-cell,
+.projections-table tbody tr td.lost-buybox-30d-cell {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+/* Unidades disponibles cells maintain their width and styling */
+
+/* DOC Column - Override width for this specific column */
+.projections-table tbody tr td.doc-cell {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+/* DOC Column Header - Special styling */
+.projections-table thead th.doc-column {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 113px !important;
+    padding: 24px !important;
+    box-sizing: border-box !important;
+    text-align: center !important;
+    vertical-align: middle !important;
+    background-color: #E5E5E5 !important;
+    border: 1px solid #ededed !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+    line-height: 1.2 !important;
+}
+
+/* DOC Input styling */
+.projections-table .doc-input {
+    width: 100% !important;
+    height: 100% !important;
+    border: none !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    padding: 8px !important;
+    box-sizing: border-box !important;
+}
+
+/* Add right border to all forecast maximum cells to separate weeks */
+.projections-table tbody tr td:has(input[data-col="0"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="1"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="2"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="3"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="4"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="5"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="6"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="7"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="8"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="9"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="10"][data-type="max"]),
+.projections-table tbody tr td:has(input[data-col="11"][data-type="max"]) {
+    border-right: 1px solid #BFBFBF !important;
+}
+
+/* Fallback for browsers that don't support :has() */
+.projections-table tbody tr td.forecast-max-separator {
+    border-right: 1px solid #BFBFBF !important;
+}
+
+/* Ensure table rows are exactly 88px tall */
+.projections-table tbody tr {
+    height: 88px !important;
+    max-height: 88px !important;
+    min-height: 88px !important;
+}
+
+.projections-table th {
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.2;
+}
+
+.projections-table td {
+    white-space: nowrap;
+}
+
+/* Allow domain-cell and category-cell text to wrap in 2 lines */
+.projections-table tbody td.domain-cell,
+.projections-table tbody td.category-cell {
+    white-space: normal !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+    line-height: 1.3 !important;
+    max-width: none !important;
+    overflow: visible !important;
+}
+
+/* Custom Head - Based on SCSS .custom-head */
+.projections-table thead th {
+    background-color: #E5E5E5;
+    font-weight: 600;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    z-index: 10; /* Lower z-index so they go behind Product column */
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.2;
+    height: 113px !important; /* Standardized to 113px for perfect consistency */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    vertical-align: middle;
+    box-sizing: border-box; /* Include padding/borders in height calculation */
+}
+
+/* Ensure all headers are exactly the same height - Based on SCSS .custom-head */
+.projections-table thead th.basic-header,
+.projections-table thead th.basic-header-with-sub,
+.projections-table thead th.header-with-sub,
+.projections-table thead th.forecast-week,
+.projections-table thead th.product-header,
+.projections-table thead th.unidades-disponibles,
+.projections-table thead th.forecast-group,
+.projections-table thead th.doc-column,
+.projections-table thead th.purchase-projection-group {
+    height: 113px !important; /* Standardized to 113px for perfect consistency */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    box-sizing: border-box !important; /* Standard border-box behavior */
+}
+
+/* Override any conflicting height rules for ALL header elements */
+.projections-table thead th,
+.projections-table thead th * {
+    max-height: 113px !important;
+    box-sizing: border-box !important;
+}
+
+/* NUCLEAR OPTION: Force ALL headers to use identical properties to Product column */
+.projections-table thead th,
+.projections-table thead th.product-header,
+.projections-table thead th.sticky-header,
+.projections-table thead th.basic-header,
+.projections-table thead th.basic-header-with-sub,
+.projections-table thead th.header-with-sub,
+.projections-table thead th.forecast-week,
+.projections-table thead th.unidades-disponibles,
+.projections-table thead th.doc-column,
+.projections-table thead th.purchase-projection-group {
+    /* Copy exact properties from product header */
+    height: 113px !important;
+    max-height: 113px !important;
+    min-height: 113px !important;
+    border: 1px solid #ededed !important;
+    box-sizing: border-box !important;
+    padding: 0 24px !important; /* Same padding as product header */
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    background-color: #E5E5E5 !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    display: table-cell !important; /* Force table-cell display */
+    
+    /* Force crisp pixel rendering to avoid subpixel issues */
+    transform: translateZ(0) !important; /* Force hardware acceleration */
+    backface-visibility: hidden !important; /* Prevent subpixel rendering */
+    -webkit-font-smoothing: subpixel-antialiased !important; /* Force subpixel rendering */
+}
+
+
+
+/* Remove padding only from headers with sub-elements to allow border-bottom to extend fully */
+.projections-table thead th.basic-header-with-sub,
+.projections-table thead th.header-with-sub:not(.doc-column),
+.projections-table thead th.unidades-disponibles,
+.projections-table thead th.forecast-group,
+.projections-table thead th.purchase-projection-group {
+    padding: 0 !important; /* Remove padding so border-bottom can extend to edges */
+}
+
+/* DOC column header should keep its padding */
+.projections-table thead th.doc-column {
+    padding: 0 24px !important; /* Keep lateral padding for DOC header */
+}
+
+/* Ensure internal elements don't break the layout */
+.projections-table thead th * {
+    box-sizing: border-box !important;
+}
+
+/* Headers now use individual height specifications */
+
+/* Body rows - Based on SCSS .table-row */
+.projections-table tbody td {
+    height: 64px; /* Match SCSS table-row height */
+    z-index: 5; /* Lower z-index so they go behind Product column */
+    position: relative;
+}
+
+/* Ensure non-sticky cells have lower z-index */
+.projections-table tbody td:not(.sticky-cell):not(.sticky-col) {
+    z-index: 1 !important; /* Very low z-index to go behind sticky cells */
+    position: relative;
+}
+
+.projections-table td {
+    padding: 0;
+}
+
+.projections-table .product-cell {
+    min-width: 360px !important;
+    /* width se define más abajo con lógica específica */
+    max-width: none !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+    overflow: visible;
+    box-shadow: -1px 0px 1px 0 #ededed inset !important;
+}
+
+/* Ensure product header expands to fill available space */
+.projections-table th.product-header {
+    flex-grow: 1 !important;
+    flex-shrink: 0 !important;
+}
+
+/* Asegurar que la celda producto se adapte dinámicamente al espacio disponible */
+.projections-table td.product-cell {
+    /* Mantener ancho fijo de 360px por defecto */
+    min-width: 360px !important;
+    width: 360px !important; /* Ancho fijo cuando todas las columnas están activas */
+    max-width: 360px !important; /* Forzar ancho máximo también */
+    /* Solo expandir cuando hay espacio disponible (columnas ocultas) */
+    flex-basis: 360px !important; /* Base fija */
+    flex-grow: 0 !important; /* NO expandir automáticamente */
+    flex-shrink: 0 !important;
+}
+
+/* Regla con mayor especificidad para asegurar que se aplique */
+.projections-table tbody tr td.product-cell {
+    width: 360px !important;
+    max-width: 360px !important;
+    flex-grow: 0 !important;
+    flex-shrink: 0 !important;
+    flex-basis: 360px !important;
+}
+
+/* Permitir expansión solo cuando la tabla tiene menos columnas visibles */
+/* Esta regla se activará mediante JavaScript cuando se oculten columnas */
+.projections-table.has-hidden-columns td.product-cell,
+.projections-table.has-hidden-columns tbody tr td.product-cell {
+    width: auto !important; /* Permitir expansión automática */
+    max-width: none !important; /* Remover límite de ancho máximo */
+    flex-grow: 1 !important; /* Expandir para llenar espacio disponible */
+}
+
+.projections-table th.product-header {
+    min-width: 360px !important;
+    width: auto !important;
+    max-width: none !important;
+    padding: 24px !important; /* Increased padding for better space usage */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    box-sizing: border-box;
+    z-index: 500 !important; /* Ensure product header floats above product cells */
+}
+
+/* Product cell content with high z-index */
+.projections-table .product-content {
+    z-index: 401; /* Higher than the sticky cell container */
+    position: relative;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    flex: 1; /* Take up remaining space in container */
+    justify-content: center;
+    padding: 0 18px; /* Agregar padding interno para que el contenido no toque los bordes */
+    width: 100%; /* Asegurar que use todo el ancho disponible */
+}
+
+/* Sticky Cell - Based on SCSS .sticky-cell */
+.projections-table .sticky-col {
+    position: sticky;
+    left: 0;
+    background-color: #FFFFFF;
+    z-index: 400 !important; /* Higher z-index to stay above other cells */
+    border: 1px solid #ededed; /* Same border as other columns */
+    box-shadow: -1px -1px 1px 0 #ededed inset !important; /* Match SCSS box-shadow */
+}
+
+/* Sticky Header - Based on SCSS .sticky-header */
+.projections-table th.sticky-col {
+    z-index: 500 !important; /* Highest z-index for header to stay on top of everything */
+    background-color: #E5E5E5;
+    position: sticky;
+    left: 0;
+}
+
+/* Specific rule for product header with sticky-header class */
+.projections-table th.sticky-header.product-header {
+    z-index: 500 !important; /* Ensure this combination has highest priority */
+    background-color: #E5E5E5;
+    position: sticky;
+    left: 0;
+}
+
+/* Ultra-specific rule matching exact HTML classes */
+th.sticky-header.dark-background-color-head.product-header {
+    z-index: 1000 !important; /* Maximum z-index to override everything */
+    position: sticky !important;
+    left: 0 !important;
+    background-color: #E5E5E5 !important;
+}
+
+/* Even more specific for projections table */
+.projections-table th.sticky-header.dark-background-color-head.product-header {
+    z-index: 1000 !important; /* Maximum z-index to override everything */
+    position: sticky !important;
+    left: 0 !important;
+    background-color: #E5E5E5 !important;
+}
+
+/* Ensure thead also has proper stacking */
+.projections-table thead.custom-head.--sticky {
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 999 !important;
+}
+
+/* Nuclear option - force the exact element from HTML */
+.projections-table thead.custom-head.--sticky th.sticky-header.dark-background-color-head.--border.product-header {
+    z-index: 1001 !important; /* Even higher z-index */
+    position: sticky !important;
+    left: 0 !important;
+    top: 0 !important;
+    background-color: #E5E5E5 !important;
+}
+
+.projections-table th.product-header {
+    text-align: left;
+    height: 113px !important; /* Consistent height */
+    vertical-align: middle;
+    background-color: #E5E5E5;
+    box-sizing: border-box; /* Include padding in height calculation */
+    z-index: 500 !important; /* Highest z-index to stay above all other header elements */
+    position: sticky;
+    left: 0;
+}
+
+.projections-table th.basic-header {
+    height: 113px !important; /* Force exact same height */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    vertical-align: middle;
+    background-color: #E5E5E5; /* dark-background-color-head from SCSS */
+    text-align: left; /* Align text to left */
+    padding: 24px !important; /* Increased padding for better space usage */
+    box-sizing: border-box; /* Include padding in height calculation */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+}
+
+/* Headers that need 168px width (Vertical, Dominio, Categoría) */
+.projections-table th.basic-header:nth-child(2),
+.projections-table th.basic-header:nth-child(3),
+.projections-table th.basic-header:nth-child(4) {
+    width: 168px !important;
+    min-width: 168px !important;
+    max-width: 168px !important;
+}
+
+/* Headers that need 128px width (Material HTT, Aging) */
+.projections-table th.basic-header:nth-child(5),
+.projections-table th.basic-header:nth-child(9) {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+}
+
+.projections-table th.forecast-week {
+    height: 113px !important; /* Force exact same height */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    font-size: 12px;
+    font-weight: 400;
+    padding: 0 24px !important; /* Consistent padding */
+    box-sizing: border-box; /* Include padding in height calculation */
+}
+
+/* Headers with sub-headers structure */
+.projections-table .header-with-sub {
+    height: 113px !important; /* Force exact same height */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    padding: 0 !important; /* Consistent with Nuclear Option - internal elements handle padding */
+    background-color: #E5E5E5; /* dark-background-color-head from SCSS */
+    box-sizing: border-box; /* Include padding in height calculation */
+}
+
+/* Basic headers with sub-headers (Buy Box, Lost Buy Box) - same structure as Unidades disponibles */
+.projections-table .basic-header-with-sub {
+    height: 113px !important; /* Force exact same height */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    flex-direction: column;
+    padding: 0 !important; /* Remove padding to eliminate white space - consistent with Nuclear Option */
+    justify-content: space-between; /* Distribute space evenly */
+    background-color: #E5E5E5; /* dark-background-color-head from SCSS */
+    box-sizing: border-box; /* Include padding in height calculation */
+    display: flex !important; /* Force flex display to properly handle content sizing */
+    overflow: hidden; /* Prevent content overflow */
+}
+
+/* Lost Buy Box container should fit its 2 sub-headers (128px each) */
+.projections-table .basic-header-with-sub:has(.sub-headers-row .sub-header:nth-child(2)) {
+    width: 256px !important; /* 128px + 128px for the two sub-headers */
+    min-width: 256px !important;
+    max-width: 256px !important;
+    flex: 0 0 256px !important; /* Force exact width and prevent flex growth/shrinkage */
+}
+
+/* Buy Box container (single sub-header) should be 128px */
+.projections-table .basic-header-with-sub:not([colspan]) {
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+}
+
+.projections-table .basic-header-with-sub .main-header {
+    text-align: left; /* Align text to left */
+    height: 56px; /* Larger main header area (113px - 57px = 56px for sub-headers) */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start; /* Align content to left */
+    flex-shrink: 0;
+    font-weight: 600;
+    font-size: 14px;
+    padding: 0 24px !important; /* Consistent padding for better space usage */
+    width: 100%; /* Ensure border extends to full width */
+    box-sizing: border-box; /* Include padding in width calculation */
+    position: relative; /* Enable pseudo-element positioning */
+    margin: 0; /* Remove negative margins */
+}
+
+/* Border-bottom that extends to full width ignoring padding */
+.projections-table .basic-header-with-sub .main-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 1px;
+    background-color: #d0d0d0;
+    width: 256px; /* Exact width to match the 2 sub-headers (128px + 128px) */
+    z-index: 1;
+}
+
+.projections-table .basic-header-with-sub .sub-headers-row {
+    height: 57px !important; /* Force exact height for alignment (113px - 56px = 57px) */
+    display: flex;
+    flex-direction: row; /* Force horizontal layout */
+    flex-shrink: 0;
+    align-items: stretch; /* Make sub-headers fill container */
+    width: fit-content; /* Adjust width to content instead of 100% */
+    margin: 0; /* Remove negative margins for consistent alignment */
+    padding: 0; /* Remove all padding - sub-headers handle their own */
+    box-sizing: border-box;
+    flex-wrap: nowrap; /* Prevent wrapping */
+}
+
+/* Base styling for all sub-headers */
+.projections-table .basic-header-with-sub .sub-header {
+    width: 128px !important; /* Match tbody cell width exactly for Buy Box and Lost Buy Box */
+    min-width: 128px !important;
+    max-width: 128px !important;
+    height: 57px !important; /* Force exact height for alignment (113px - 56px = 57px) */
+    font-size: 14px; /* Same as main-header */
+    font-weight: 600; /* Same as main-header */
+    text-align: left; /* Align text to left */
+    background-color: #E5E5E5; /* Same background as parent */
+    border: none; /* Remove all borders */
+    border-right: 1px solid #d0d0d0; /* Only right border for division */
+    padding: 12px 24px !important; /* Increased padding for better space usage */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box; /* Include borders in height calculation */
+}
+
+
+
+
+
+/* Remove right border from last sub-header in a row */
+.projections-table .basic-header-with-sub .sub-header:last-child {
+    border-right: none;
+}
+
+/* Single sub-header (like Buy Box > Estado) */
+.projections-table .basic-header-with-sub .sub-header:only-child {
+    margin-top: 0; /* Remove auto margin */
+    border: none; /* Remove all borders including right border */
+    border-right: none !important; /* Explicitly remove right border */
+    background-color: #E5E5E5; /* Same background as parent */
+    width: 100%; /* Take full width instead of fixed 128px */
+    min-width: auto;
+    max-width: none;
+    height: 57px !important; /* Force same height as other sub-headers */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left; /* Align text to left */
+    padding: 12px 24px !important; /* Increased padding for better space usage */
+    font-size: 14px; /* Same as other sub-headers */
+    font-weight: 600; /* Same as other sub-headers */
+}
+
+.projections-table .main-header {
+    font-weight: 600;
+    font-size: 14px;
+    text-align: left; /* Align all main headers to left */
+}
+
+.projections-table .sub-headers-row {
+    display: flex;
+    gap: 0;
+    flex: 1;
+    align-items: flex-end;
+}
+
+.projections-table .sub-header {
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+    font-size: 12px;
+    font-weight: 400;
+    text-align: center;
+    padding: 4px 2px;
+    border: 1px solid #d0d0d0; /* Darker border for visibility on gray background */
+    background-color: #E5E5E5; /* Same background as parent */
+}
+
+/* Single sub-header (like Buy Box > Estado) */
+.projections-table .header-with-sub .sub-header:only-child {
+    margin-top: auto;
+    border: 1px solid #d0d0d0; /* Darker border for visibility on gray background */
+    background-color: #E5E5E5; /* Same background as parent */
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+}
+
+/* Forecast week specific styling - same structure as Unidades disponibles */
+.projections-table .forecast-week {
+    width: 384px; /* 3 sub-headers × 128px each */
+    min-width: 384px;
+    max-width: 384px;
+    height: 113px; /* Match product header height */
+    flex-direction: column;
+    padding: 0; /* Remove padding to eliminate white space */
+    justify-content: space-between; /* Distribute space evenly */
+}
+
+.projections-table .forecast-week .main-header {
+    text-align: left; /* Align text to left */
+    height: 56px; /* Larger main header area (112px - 56px = 56px for sub-headers) */
+    display: flex;
+    align-items: center;
+    padding-left: 24px !important; /* Consistent padding */
+    flex-shrink: 0;
+    border-bottom: 1px solid #d0d0d0; /* Same style as unidades-disponibles */
+}
+
+/* Forecast week sub-headers container */
+.projections-table .forecast-week .sub-headers-row {
+    height: 56px; /* Remaining space for sub-headers (112px - 56px) */
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: stretch; /* Make sub-headers fill container */
+    width: 100%;
+}
+
+/* Forecast week sub-headers */
+.projections-table .forecast-week .sub-header {
+    width: 128px;
+    min-width: 128px;
+    max-width: 128px;
+    height: 56px; /* Match container height */
+    font-size: 14px; /* Same as main-header */
+    font-weight: 600; /* Same as main-header */
+    text-align: left; /* Align text to left */
+    background-color: #E5E5E5; /* Same background as parent */
+    border: none; /* Remove all borders */
+    border-right: 1px solid #d0d0d0; /* Only right border for division */
+    padding-left: 24px !important; /* Consistent padding */
+    display: flex;
+    align-items: center;
+    box-sizing: border-box; /* Include borders in height calculation */
+}
+
+/* Remove right border from last sub-header in forecast week */
+.projections-table .forecast-week .sub-header:last-child {
+    border-right: none;
+}
+
+/* Forecast Group - MORE SPECIFIC than nuclear option */
+.projections-table thead th.forecast-group {
+    height: 113px !important; /* Match nuclear option height */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    width: fit-content !important; /* Only take space needed for actual weeks */
+    max-width: none !important; /* Override any max-width constraints */
+    flex-direction: column;
+    padding: 0 !important; /* Override header-with-sub padding completely */
+    justify-content: space-between;
+    background-color: #E5E5E5 !important;
+    box-sizing: border-box !important; /* Include any borders in width calculation */
+    border-left: 1px solid #BFBFBF !important; /* Add left border to mark separation from Unidades disponibles */
+    border: 1px solid #ededed !important; /* Match nuclear option border */
+    border-right: 1px solid #BFBFBF !important; /* Add right border to separate from DOC column */
+    display: table-cell !important; /* Match nuclear option display */
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    overflow: visible !important; /* Allow tooltips to be visible */
+    position: relative !important; /* Establish positioning context */
+    transform: translateZ(0) !important;
+    backface-visibility: hidden !important;
+    -webkit-font-smoothing: subpixel-antialiased !important;
+}
+
+/* Forecast main header "Forecast de venta" */
+.projections-table .forecast-group .main-header {
+    text-align: left;
+    width: 100%; /* Fill available space within forecast group */
+    height: 40px; /* Increased height for better space usage */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8px 24px !important; /* Increased padding for better space usage */
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #E5E5E5;
+    border-bottom: 1px solid #d0d0d0;
+    flex-shrink: 0;
+    box-sizing: border-box; /* Include padding in width calculation */
+    margin: 0; /* Remove negative margin that was causing overflow */
+    position: sticky;
+    left: 0;
+    z-index: 301; /* Higher than regular headers but lower than product column */
+}
+
+/* Forecast sub-headers container */
+.projections-table .forecast-group .sub-headers-row {
+    height: 73px; /* Remaining space (113px - 40px) */
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: stretch;
+    width: fit-content; /* Only take space needed for actual weeks */
+    margin: 0; /* No margin needed since parent padding is now 0 */
+    padding: 0; /* Remove any default padding */
+}
+
+/* Individual forecast week sub-header */
+.projections-table .forecast-group .sub-header.forecast-week {
+    width: 456px !important; /* 3 metrics × 152px each */
+    min-width: 456px !important;
+    max-width: 456px !important;
+    height: 72px; /* Match container height */
+    display: flex;
+    flex-direction: column;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #BFBFBF; /* Right border to separate week modules */
+    padding: 0 !important;
+    justify-content: stretch; /* Stretch to embrace all content */
+    box-sizing: border-box !important;
+    position: relative; /* For precise border positioning */
+    flex: 0 0 384px !important; /* Force exact 384px width */
+}
+
+.projections-table .forecast-group .sub-header.forecast-week:last-child {
+    border-right: none;
+}
+
+/* Week date within each forecast week */
+.projections-table .forecast-group .week-date {
+    text-align: left;
+    height: 36px; /* Increased height for better space usage */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 6px 24px; /* Better vertical padding for space usage */
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #E5E5E5;
+    border-bottom: 1px solid #d0d0d0;
+    /* Removed border-right to avoid double border with parent container */
+    flex-shrink: 0;
+    flex-grow: 0; /* Don't grow, maintain fixed height */
+    width: 100%; /* Take full width of parent forecast-week (384px) */
+    margin: 0; /* Remove negative margin for proper module containment */
+    box-sizing: border-box;
+}
+
+/* Week metrics container (Promedio, Mínimo, Máximo) */
+.projections-table .forecast-group .week-metrics {
+    height: 36px; /* Remaining height (72px - 36px) */
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important; /* Don't grow, maintain exact size */
+    align-items: center; /* Center align the metrics vertically */
+    width: 456px !important; /* Exact width: 3 × 152px */
+    min-width: 456px !important;
+    max-width: 456px !important;
+    margin: 0; /* No margin needed since parent padding is now 0 */
+    padding: 0; /* Remove any default padding */
+    box-sizing: border-box !important;
+}
+
+/* Individual metrics */
+.projections-table .forecast-group .metric {
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    height: 100%; /* Take full height of week-metrics container */
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #d0d0d0;
+    padding: 6px 24px; /* Better vertical padding for space usage */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-sizing: border-box !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important; /* Don't grow beyond fixed width */
+    flex: 0 0 152px !important; /* Force exact 152px with flex */
+    gap: 8px; /* 8px distance between icon and text */
+}
+
+/* First metric (Promedio) should align with main header */
+.projections-table .forecast-group .metric:first-child {
+    padding: 6px 24px; /* Better vertical padding for space usage */
+}
+
+/* Last metric (Máximo) gets the module separator border */
+.projections-table .forecast-group .metric:last-child {
+    border-right: 1px solid #BFBFBF; /* Right border to separate week modules */
+}
+
+/* Remove border from last week module */
+.projections-table .forecast-group .sub-header.forecast-week:last-child .metric:last-child {
+    border-right: none;
+}
+
+/* Unidades disponibles - container that embraces sub-headers exactly */
+.projections-table .unidades-disponibles {
+    width: 384px !important; /* Exact width for 3 sub-headers (3 × 128px) */
+    min-width: 384px !important;
+    max-width: 384px !important;
+    height: 113px !important; /* Force exact same height */
+    max-height: 113px !important;
+    min-height: 113px !important;
+    flex-direction: column;
+    padding: 0; /* Remove padding to eliminate white space */
+    justify-content: space-between; /* Distribute space evenly */
+    box-sizing: border-box; /* Include borders in width calculation */
+    overflow: hidden; /* Prevent any overflow */
+    border-right: 1px solid #BFBFBF !important; /* Right border with specified color */
+}
+
+/* =================== OVERFLOW MENU COLUMN (STICKY RIGHT) =================== */
+
+/* Overflow menu header overlay - positioned fixed relative to viewport */
+.overflow-menu-header-overlay {
+    position: fixed !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 113px !important;
+    background-color: #E5E5E5 !important;
+    border: 1px solid #ededed !important;
+    box-shadow: 0 1px 8px 0 rgb(0 0 0 / 12%) !important; /* Match thead box-shadow */
+    z-index: 1001 !important; /* Just above floating cells (900) */
+    box-sizing: border-box !important;
+    pointer-events: none; /* Allow clicks to pass through to table elements below */
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-weight: 600 !important; /* Match thead font-weight */
+    text-align: center !important;
+    font-size: 14px !important;
+    color: #000 !important;
+    line-height: 1.2 !important; /* Match thead line-height */
+}
+
+/* =================== TABLE CELLS HEIGHT SYNCHRONIZATION =================== */
+
+/* Ensure ALL table body cells have consistent height */
+.projections-table tbody td {
+    height: 88px !important;
+    max-height: 88px !important;
+    min-height: 88px !important;
+    box-sizing: border-box !important;
+    vertical-align: middle !important;
+    padding: 8px !important;
+}
+
+/* Overflow menu cells - sticky right */
+.projections-table tbody td.overflow-menu-cell {
+    position: sticky !important;
+    right: 0 !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    box-sizing: border-box !important;
+    height: 88px !important;
+    background-color: #FFFFFF !important;
+    z-index: 400 !important; /* Same z-index as sticky-cell (product column) */
+    text-align: center;
+    vertical-align: middle;
+    box-sizing: border-box;
+    padding: 0;
+    /* Use same border pattern as sticky cells (product column) */
+    border: 1px solid #ededed !important;
+    box-shadow: 1px -1px 1px 0 #ededed inset !important; /* Mirrored box-shadow for right sticky */
+}
+
+/* Overflow menu container */
+.overflow-menu-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+/* Overflow menu button */
+.overflow-menu-btn {
+    background: none;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    cursor: default; /* Sin funcionalidad por ahora */
+    padding: 0;
+    border-radius: 4px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 32px;
+    height: 32px;
+}
+
+.overflow-menu-btn:active {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.overflow-menu-btn:focus {
+    outline: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* Overflow menu dropdown */
+.overflow-menu-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 8px;
+    background: #FFFFFF;
+    border: 1px solid #E0E0E0;
+    border-radius: 8px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+    min-width: 160px;
+    z-index: 9999;
+    overflow: hidden;
+    margin-top: 4px;
+}
+
+.overflow-menu-dropdown.show {
+    display: block !important;
+}
+
+/* Overflow menu items */
+.overflow-menu-item {
+    padding: 12px 16px;
+    font-size: 14px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.9);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.2s ease;
+}
+
+.overflow-menu-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.overflow-menu-item:active {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Danger item (delete) */
+.overflow-menu-item--danger {
+    color: #F23D4F !important;
+}
+
+.overflow-menu-item--danger:hover {
+    background-color: rgba(242, 61, 79, 0.05) !important;
+}
+
+/* Overflow menu divider */
+.overflow-menu-divider {
+    height: 1px;
+    background-color: #E0E0E0;
+    margin: 4px 0;
+}
+
+/* Unidades disponibles main header */
+.projections-table .unidades-disponibles .main-header {
+    text-align: left;
+    width: 100%; /* Take full width of container */
+    height: 56px; /* Larger main header area (113px - 57px = 56px for sub-headers) */
+    display: flex;
+    align-items: center;
+    padding-left: 24px !important; /* Consistent padding inside main header */
+    padding-right: 24px !important; /* Consistent padding inside main header */
+    flex-shrink: 0;
+    border-bottom: 1px solid #d0d0d0; /* Same style as sub-header right border */
+    box-sizing: border-box; /* Include padding in width calculation */
+    margin: 0; /* Remove negative margins */
+}
+
+/* Unidades disponibles sub-headers container */
+.projections-table .unidades-disponibles .sub-headers-row {
+    height: 57px !important; /* Remaining space for sub-headers (113px - 56px = 57px) */
+    width: 100%; /* Take full width of parent */
+    display: flex;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    align-items: stretch; /* Make sub-headers fill container */
+    box-sizing: border-box; /* Include any borders in width calculation */
+    margin: 0; /* Remove negative margins */
+    padding: 0; /* Remove any default padding */
+}
+
+/* Unidades disponibles sub-headers specific styling */
+.projections-table .unidades-disponibles .sub-header {
+    width: 1528px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    height: 57px !important;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #d0d0d0;
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+    display: flex;
+    align-items: center;
+    white-space: normal;
+    word-wrap: break-word;
+    line-height: 1.2;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    flex: 0 0 128px !important;
+    overflow: hidden;
+}
+
+/* Remove right border from last sub-header and ensure exact width */
+.projections-table .unidades-disponibles .sub-header:last-child {
+    border-right: none;
+    width: 128px !important;
+    min-width: 128px !important;
+    max-width: 128px !important;
+    flex: 0 0 128px !important; /* Force exact 128px with flex */
+}
+
+/* =================== PURCHASE PROJECTION HEADERS =================== */
+
+/* Purchase Projection Group - Main container */
+.projections-table thead th.purchase-projection-group {
+    height: 113px !important;
+    max-height: 113px !important;
+    min-height: 113px !important;
+    flex-direction: column;
+    padding: 0 !important;
+    justify-content: stretch;
+    background-color: #E5E5E5 !important;
+    box-sizing: border-box !important;
+    border: 1px solid #ededed !important;
+    border-right: 1px solid #BFBFBF !important;
+    display: table-cell !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    vertical-align: middle !important;
+    font-weight: 600 !important;
+    text-align: left !important;
+    overflow: visible !important;
+    position: relative !important;
+}
+
+/* Purchase main header "Proyección de compra X" - 33px height */
+.projections-table .purchase-projection-group .main-header {
+    text-align: left;
+    width: 100%;
+    height: 33px !important;
+    display: flex;
+    align-items: center;
+    padding-left: 24px;
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #E5E5E5;
+    border-bottom: 1px solid #d0d0d0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Purchase date header - 33px height */
+.projections-table .purchase-projection-group .date-header {
+    text-align: left;
+    width: 100%;
+    height: 33px !important;
+    display: flex;
+    align-items: center;
+    padding-left: 24px;
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #E5E5E5;
+    border-bottom: 1px solid #d0d0d0;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+/* Purchase sub-headers container - 48px height */
+.projections-table .purchase-projection-group .sub-headers-row {
+    height: 47px !important; /* 113px - 33px - 33px = 47px */
+    display: flex;
+    flex-direction: row;
+    flex-shrink: 0;
+    align-items: stretch;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Purchase Suggested - 153px width */
+.projections-table .purchase-projection-group .purchase-suggested {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 47px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #d0d0d0;
+    padding: 24px;
+    box-sizing: border-box;
+    flex: 0 0 153px !important;
+}
+
+/* Purchase label with icon - left aligned */
+.projections-table .purchase-projection-group .purchase-label {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+    text-align: left;
+    line-height: 1.2;
+    white-space: normal;
+}
+
+/* Periodo Cobertura Group - 459px width (3 × 153px) */
+.projections-table .purchase-projection-group .periodo-cobertura-group {
+    width: 459px !important;
+    min-width: 459px !important;
+    max-width: 459px !important;
+    height: 47px !important;
+    display: flex;
+    flex-direction: column;
+    background-color: #E5E5E5;
+    border: 0 !important;
+    border-right: 1px solid #d0d0d0 !important;
+    padding: 0;
+    box-sizing: border-box;
+    flex: 0 0 459px !important;
+    margin: 0 !important;
+}
+
+/* Periodo Title - 25px height */
+.projections-table .purchase-projection-group .periodo-title {
+    width: 100%;
+    height: 25px !important;
+    display: flex;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-bottom: 1px solid #d0d0d0;
+    padding: 4px 24px;
+    box-sizing: border-box;
+    gap: 8px;
+}
+
+/* Periodo Subheaders - 22px height */
+.projections-table .purchase-projection-group .periodo-subheaders {
+    width: 100%;
+    height: 22px !important;
+    display: flex;
+    flex-direction: row;
+    background-color: #E5E5E5;
+    box-sizing: border-box;
+}
+
+/* Individual Periodo Metrics - 153px each */
+.projections-table .purchase-projection-group .periodo-metric {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 22px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #d0d0d0;
+    padding: 2px 24px;
+    box-sizing: border-box;
+    flex: 0 0 153px !important;
+}
+
+/* Add right border to last periodo metric (Días) to separate from Proveedor */
+.projections-table .purchase-projection-group .periodo-metric:last-child {
+    border-right: 1px solid #d0d0d0;
+}
+
+/* Purchase Supplier - 160px width */
+.projections-table .purchase-projection-group .purchase-supplier {
+    width: 160px !important;
+    min-width: 160px !important;
+    max-width: 160px !important;
+    height: 47px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #d0d0d0;
+    padding: 24px;
+    box-sizing: border-box;
+    flex: 0 0 160px !important;
+}
+
+/* Purchase Leadtime - 153px width */
+.projections-table .purchase-projection-group .purchase-leadtime {
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 47px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    border-right: 1px solid #d0d0d0;
+    padding: 24px;
+    box-sizing: border-box;
+    flex: 0 0 153px !important;
+}
+
+/* Remove right border from first block's leadtime header (next to bloqueo de compra) */
+.projections-table .purchase-projection-group:first-child .purchase-leadtime {
+    border-right: none !important;
+}
+
+/* Purchase Block - 216px width (only first block) */
+.projections-table .purchase-projection-group .purchase-block {
+    width: 216px !important;
+    min-width: 216px !important;
+    max-width: 216px !important;
+    height: 47px !important;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    font-size: 14px;
+    font-weight: 600;
+    border-right: 1px solid #BFBFBF !important; /* Darker border to separate from Compra sugerida */
+    text-align: left;
+    background-color: #E5E5E5;
+    border: none;
+    padding: 24px;
+    box-sizing: border-box;
+    flex: 0 0 216px !important;
+}
+
+/* Professional Table Classes - Based on SCSS first-party-table */
+.first-party-table-container .custom-head {
+    height: 113px;
+    box-shadow: 0 1px 8px 0 rgb(0 0 0 / 12%);
+}
+
+.first-party-table-container .custom-head.--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 98;
+}
+
+.dark-background-color-head {
+    background-color: #e5e5e5;
+}
+
+/* Fixed typo from SCSS: ligth -> light */
+.light-background-color-head {
+    background-color: #ededed;
+}
+
+.disabled-cell {
+    color: rgb(0 0 0 / 55%); /* Exact SCSS syntax */
+    cursor: not-allowed;
+}
+
+.discard-row.andes-table__column,
+.discard {
+    background: #f5f5f5;
+}
+
+/* Professional border styling - Standardized */
+.--border {
+    border: 1px solid #ededed !important; /* Standardized border color for consistency */
+}
+
+/* Custom head styling */
+.custom-head.--sticky {
+    position: sticky;
+    top: 0;
+    z-index: 98;
+}
+
+/* Complete SCSS sticky implementations */
+.sticky-head {
+    position: sticky;
+    top: 0;
+    z-index: 99;
+}
+
+.sticky-header {
+    position: sticky;
+    left: 0;
+    z-index: 500 !important; /* Increased to match product-header z-index */
+    border: 1px solid #ededed !important; /* Same border as other columns */
+}
+
+.sticky-header-right {
+    position: sticky;
+    right: 0;
+    z-index: 99;
+}
+
+/* Sticky cell styling - Professional implementation */
+.sticky-cell {
+    position: sticky !important;
+    left: 0 !important;
+    z-index: 400 !important; /* Higher z-index to stay above other cells */
+    background-color: #fff !important;
+    border: 1px solid #ededed !important; /* Same border as other columns */
+    box-shadow: -1px -1px 1px 0 #ededed inset !important;
+    min-width: 360px !important;
+    width: 360px !important;
+    max-width: 360px !important;
+}
+
+.sticky-cell-right {
+    position: sticky;
+    right: 0;
+    z-index: 89;
+    background-color: #fff;
+    border: 1px solid #ededed; /* Same border as other columns */
+}
+
+/* Force fixed width for overflow cells with sticky-cell-right class */
+.projections-table tbody td.sticky-cell-right.overflow-menu-cell {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    flex-basis: 64px !important;
+    box-shadow: 1px -1px 1px 0 #ededed inset !important;
+}
+
+/* Ultra-aggressive overflow cell width enforcement */
+td.overflow-menu-cell,
+.overflow-menu-cell,
+.sticky-cell-right.overflow-menu-cell {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    flex-shrink: 0 !important;
+    flex-grow: 0 !important;
+    flex-basis: 64px !important;
+    box-sizing: border-box !important;
+}
+
+/* Floating overflow cells - independent of table structure */
+.floating-overflow-cell {
+    position: fixed !important;
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+    height: 88px !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid #ededed !important;
+    z-index: 500 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-sizing: border-box !important;
+    pointer-events: auto !important;
+    font-size: 14px !important;
+    font-family: inherit !important;
+}
+
+/* Ensure floating cells have proper cursor */
+.floating-overflow-cell button,
+.floating-overflow-cell .overflow-menu-trigger {
+    cursor: pointer !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 8px !important;
+}
+
+/* SCSS andes-table header styling */
+.andes-table__header {
+    box-shadow: none;
+}
+
+/* Table row professional styling */
+.table-row {
+    height: 88px;
+}
+
+/* Professional column and cell management */
+.projections-table .table-row td {
+    height: 88px;
+    vertical-align: middle;
+    padding: 0 24px !important;
+}
+
+/* General cell styling - all tbody cells get 24px lateral padding */
+.projections-table tbody td {
+    padding: 0 24px !important;
+    box-sizing: border-box;
+    vertical-align: middle;
+}
+
+/* Text content cells - align left */
+.projections-table tbody td.vertical-cell,
+.projections-table tbody td.domain-cell,
+.projections-table tbody td.category-cell,
+.projections-table tbody td.material-htt-cell,
+.projections-table tbody td.buybox-status-cell,
+.projections-table tbody td.purchase-supplier-cell,
+.projections-table tbody td.purchase-from-cell,
+.projections-table tbody td.purchase-to-cell {
+    text-align: left !important;
+    padding: 0 24px !important;
+}
+
+/* Numeric content cells - align right */
+.projections-table tbody td.lost-buybox-7d-cell,
+.projections-table tbody td.lost-buybox-30d-cell,
+.projections-table tbody td.unidades-stock-cell,
+.projections-table tbody td.unidades-transit-cell,
+.projections-table tbody td.unidades-solicitadas-cell,
+.projections-table tbody td.purchase-suggested-cell,
+.projections-table tbody td.purchase-days-cell,
+.projections-table tbody td.purchase-leadtime-cell,
+.projections-table tbody td.purchase-block-cell,
+.projections-table tbody td.doc-cell,
+.projections-table tbody td:has(.forecast-input) {
+    text-align: right !important;
+    padding: 0 24px !important;
+}
+
+/* Special case: aging cell (contains text but should align right for consistency with other numeric-looking data) */
+.projections-table tbody td:nth-child(9) {
+    text-align: right !important;
+    padding: 0 24px !important;
+}
+
+/* Inputs inside cells should inherit parent alignment */
+.projections-table tbody td input.forecast-input,
+.projections-table tbody td input.purchase-input,
+.projections-table tbody td input.doc-input {
+    text-align: right !important;
+    border: none !important;
+    background: transparent !important;
+    width: 100% !important;
+    padding: 0 !important;
+    font-size: 14px !important;
+    font-family: 'Proxima Nova', sans-serif !important;
+}
+
+/* Celdas de promedio editables - Estados según Figma */
+
+/* Contenedor de celda editable con icono - SIN cambiar display para mantener anchos */
+.projections-table tbody td.forecast-cell-editable,
+.projections-table tbody td.purchase-suggested-cell-editable,
+.projections-table tbody td.purchase-days-cell-editable,
+.projections-table tbody td.purchase-leadtime-cell-editable {
+    position: relative !important;
+    padding: 0 24px !important;
+}
+
+/* Wrapper interno para elementos del forecast - usando table-cell para alineación */
+.projections-table tbody td.forecast-cell-editable {
+    display: table-cell !important;
+    vertical-align: middle !important;
+    width: 152px !important;
+    min-width: 152px !important;
+    max-width: 152px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+/* Special styling for expanded forecast cells in single week mode */
+.projections-table tbody td.forecast-cell-editable[style*="flex-grow: 1"] {
+    width: auto !important;
+    min-width: 200px !important;
+    max-width: none !important;
+    flex-grow: 1 !important;
+    flex-shrink: 1 !important;
+}
+
+/* Special styling for expanded product names in single week mode */
+.product-cell .product-name[style*="white-space: normal"] {
+    max-width: none !important;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.3 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+}
+
+/* Celdas de purchase mantienen su display original pero con posicionamiento para iconos */
+.projections-table tbody td.purchase-suggested-cell-editable {
+    display: table-cell !important;
+    vertical-align: middle !important;
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+.projections-table tbody td.purchase-days-cell-editable {
+    display: table-cell !important;
+    vertical-align: middle !important;
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+}
+
+.projections-table tbody td.purchase-leadtime-cell-editable {
+    display: table-cell !important;
+    vertical-align: middle !important;
+    width: 153px !important;
+    min-width: 153px !important;
+    max-width: 153px !important;
+    height: 88px !important;
+    box-sizing: border-box !important;
+    border-right: 1px solid #BFBFBF !important;
+}
+
+/* Cuando está modificado, centrar todo el grupo verticalmente (solo purchase, forecast usa table-cell) */
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.modified),
+.projections-table tbody td.purchase-days-cell-editable:has(input.modified),
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.modified) {
+    align-items: center !important;
+}
+
+/* Iconos para forecast (absolutos) */
+.projections-table tbody td.forecast-cell-editable .edit-icon {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    z-index: 2;
+}
+
+.projections-table tbody td.forecast-cell-editable .modified-dot {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    z-index: 2;
+}
+
+/* Iconos para purchase (absolutos) */
+.projections-table tbody td.purchase-suggested-cell-editable .edit-icon,
+.projections-table tbody td.purchase-days-cell-editable .edit-icon,
+.projections-table tbody td.purchase-leadtime-cell-editable .edit-icon {
+    position: absolute;
+    left: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    z-index: 2;
+}
+
+.projections-table tbody td.purchase-suggested-cell-editable .modified-dot,
+.projections-table tbody td.purchase-days-cell-editable .modified-dot,
+.projections-table tbody td.purchase-leadtime-cell-editable .modified-dot {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    z-index: 2;
+}
+
+/* Input wrapper para forecast (relativo) */
+.projections-table tbody td.forecast-cell-editable .input-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-left: 0; /* Eliminado padding de 64px */
+    box-sizing: border-box;
+}
+
+/* Input wrapper para purchase (relativo) - mantener anchos originales */
+.projections-table tbody td.purchase-suggested-cell-editable .input-wrapper,
+.projections-table tbody td.purchase-leadtime-cell-editable .input-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-left: 48px; /* Reducido a 48px */
+    box-sizing: border-box;
+}
+
+.projections-table tbody td.purchase-days-cell-editable .input-wrapper {
+    position: relative;
+    display: block;
+    width: 100%;
+    padding-left: 48px; /* Actualizado a 48px */
+    padding-right: 0; /* Eliminado espacio extra a la derecha */
+    box-sizing: border-box;
+}
+
+/* Original value para forecast (con padding-right considerado) */
+.projections-table tbody td.forecast-cell-editable .original-value {
+    position: absolute;
+    top: 14px;
+    right: 0; /* Respeta el padding-right del wrapper */
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55) !important;
+    text-decoration: line-through;
+    line-height: 14px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Original value para purchase (mantiene posicionamiento original) */
+.projections-table tbody td.purchase-suggested-cell-editable .original-value,
+.projections-table tbody td.purchase-days-cell-editable .original-value,
+.projections-table tbody td.purchase-leadtime-cell-editable .original-value {
+    position: absolute;
+    top: 14px;
+    right: 0;
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55) !important;
+    text-decoration: line-through;
+    line-height: 14px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+/* Etiqueta "días" para la columna de días */
+.projections-table tbody td.purchase-days-cell-editable .days-label {
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: rgba(0,0,0,0.9);
+    white-space: nowrap;
+    z-index: 3;
+}
+
+/* Estado Idle - Solo valor visible, transparente */
+.projections-table tbody td input.editable {
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    font-size: 14px;
+    font-family: 'Proxima Nova', sans-serif;
+    color: rgba(0,0,0,0.9) !important;
+    text-align: right !important;
+    width: 100%;
+    min-width: 0;
+    padding: 0 !important;
+    margin: 0 !important;
+    line-height: 14px;
+    cursor: text !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    appearance: textfield;
+    -webkit-appearance: none;
+    -moz-appearance: textfield;
+    height: 14px;
+    vertical-align: baseline;
+    box-sizing: border-box;
+}
+
+/* Ocultar spinners de input number */
+.projections-table tbody td input.editable::-webkit-outer-spin-button,
+.projections-table tbody td input.editable::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.projections-table tbody td input.editable[type=number] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+/* Estado Hover - Solo cambio de borde e icono */
+.projections-table tbody td.forecast-cell-editable:hover,
+.projections-table tbody td.purchase-suggested-cell-editable:hover,
+.projections-table tbody td.purchase-days-cell-editable:hover,
+.projections-table tbody td.purchase-leadtime-cell-editable:hover {
+    border-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.projections-table tbody td.forecast-cell-editable:hover .edit-icon path,
+.projections-table tbody td.purchase-suggested-cell-editable:hover .edit-icon path,
+.projections-table tbody td.purchase-days-cell-editable:hover .edit-icon path,
+.projections-table tbody td.purchase-leadtime-cell-editable:hover .edit-icon path {
+    fill: #000000 !important;
+    fill-opacity: 0.55 !important;
+}
+
+.projections-table tbody td input.editable:hover {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Estado Focus - Outline azul 2px, sin afectar dimensiones (solo para celdas sin error) */
+.projections-table tbody td.forecast-cell-editable:has(input:focus):not(:has(input.error)),
+.projections-table tbody td.purchase-suggested-cell-editable:has(input:focus):not(:has(input.error)),
+.projections-table tbody td.purchase-days-cell-editable:has(input:focus):not(:has(input.error)),
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input:focus):not(:has(input.error)) {
+    outline: 2px solid #3483FA !important;
+    outline-offset: -2px !important;
+}
+
+/* Ocultar icono en estado Focus */
+.projections-table tbody td.forecast-cell-editable:has(input:focus) .edit-icon,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input:focus) .edit-icon,
+.projections-table tbody td.purchase-days-cell-editable:has(input:focus) .edit-icon,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input:focus) .edit-icon {
+    display: none !important;
+}
+
+/* Ocultar dot en estado Focus */
+.projections-table tbody td.forecast-cell-editable:has(input:focus) .modified-dot,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input:focus) .modified-dot,
+.projections-table tbody td.purchase-days-cell-editable:has(input:focus) .modified-dot,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input:focus) .modified-dot {
+    display: none !important;
+}
+
+/* Ocultar etiqueta "días" en estado Focus */
+.projections-table tbody td.purchase-days-cell-editable:has(input:focus) .days-label {
+    display: none !important;
+}
+
+/* Ocultar valor original en estado Focus para celdas modificadas */
+.projections-table tbody td.forecast-cell-editable:has(input:focus) .original-value,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input:focus) .original-value,
+.projections-table tbody td.purchase-days-cell-editable:has(input:focus) .original-value,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input:focus) .original-value {
+    display: none !important;
+}
+
+.projections-table tbody td input.editable:focus {
+    background-color: transparent !important;
+    border: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    cursor: text !important;
+}
+
+/* Disabled state for days cells - based on Figma design */
+.projections-table .purchase-input[data-field="days"].disabled {
+    color: rgba(0, 0, 0, 0.55) !important;
+    background-color: #FFFFFF !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+}
+
+.projections-table .purchase-input[data-field="days"].disabled::placeholder {
+    color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Disabled state for suggested cells - based on Figma design */
+.projections-table .purchase-input[data-field="suggested"].disabled {
+    color: rgba(0, 0, 0, 0.55) !important;
+    background-color: #FFFFFF !important;
+    cursor: not-allowed !important;
+    opacity: 1 !important;
+    pointer-events: none !important;
+}
+
+.projections-table .purchase-input[data-field="suggested"].disabled::placeholder {
+    color: rgba(0, 0, 0, 0.55) !important;
+}
+
+/* Disabled cell container styling */
+.projections-table tbody td.purchase-days-cell-editable:has(input.disabled) {
+    background-color: #FFFFFF !important;
+    border: 1px dashed #ededed !important;
+    border-style: dashed !important;
+    border-width: 1px !important;
+    border-color: #ededed !important;
+    /* Dashed border specifications: 4px dash, 4px gap, round cap */
+    border-image: repeating-linear-gradient(
+        to right,
+        #ededed 0px,
+        #ededed 4px,
+        transparent 4px,
+        transparent 8px
+    ) 1 !important;
+}
+
+/* Disabled cell container styling for suggested cells */
+.projections-table tbody td.purchase-suggested-cell-editable:has(input[data-field="suggested"].disabled) {
+    background-color: #FFFFFF !important;
+    border: 1px dashed #ededed !important;
+    border-style: dashed !important;
+    border-width: 1px !important;
+    border-color: #ededed !important;
+    /* Dashed border specifications: 4px dash, 4px gap, round cap */
+    border-image: repeating-linear-gradient(
+        to right,
+        #ededed 0px,
+        #ededed 4px,
+        transparent 4px,
+        transparent 8px
+    ) 1;
+}
+
+/* Hide edit icon and modified dot for disabled cells */
+.projections-table tbody td.purchase-days-cell-editable:has(input.disabled) .edit-icon,
+.projections-table tbody td.purchase-days-cell-editable:has(input.disabled) .modified-dot,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input[data-field="suggested"].disabled) .edit-icon,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input[data-field="suggested"].disabled) .modified-dot {
+    display: none !important;
+}
+
+/* Disabled state for supplier cells */
+.projections-table .purchase-supplier-cell.disabled {
+    background-color: #FFFFFF !important;
+    border: 1px dashed #ededed !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+}
+
+/* Disabled state for confirm button */
+.page-footer .button.primary.disabled {
+    background-color: rgba(0, 0, 0, 0.1) !important;
+    color: rgba(0, 0, 0, 0.25) !important;
+    cursor: not-allowed !important;
+    pointer-events: none !important;
+    border: none !important;
+}
+
+.projections-table .purchase-supplier-cell.disabled .supplier-name,
+.projections-table .purchase-supplier-cell.disabled .supplier-id {
+    color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.projections-table .purchase-supplier-cell.disabled .supplier-chevron {
+    opacity: 0.25 !important;
+    pointer-events: none !important;
+}
+
+.projections-table .purchase-supplier-cell.disabled .modified-dot {
+    display: none !important;
+}
+
+/* Fixed input width for editable cells: 56px available typing space */
+.projections-table tbody td.forecast-cell-editable input.forecast-input.editable,
+.projections-table tbody td.purchase-suggested-cell-editable input.purchase-input.editable,
+.projections-table tbody td.purchase-days-cell-editable input.purchase-input.editable,
+.projections-table tbody td.purchase-leadtime-cell-editable input.purchase-input.editable {
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    margin-left: 0 !important; /* Ubicar el input a 64px del borde izquierdo del td */
+    margin-right: 0 !important;
+}
+
+/* Estado Modificado - Sin borde especial, solo icono + dot + valor anterior */
+.projections-table tbody td.forecast-cell-editable:has(input.modified) .edit-icon path,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.modified) .edit-icon path,
+.projections-table tbody td.purchase-days-cell-editable:has(input.modified) .edit-icon path,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.modified) .edit-icon path {
+    fill: #000000 !important;
+    fill-opacity: 0.25 !important;
+}
+
+/* Hover en celdas modificadas - El lápiz debe cambiar de color */
+.projections-table tbody td.forecast-cell-editable:has(input.modified):hover .edit-icon path,
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.modified):hover .edit-icon path,
+.projections-table tbody td.purchase-days-cell-editable:has(input.modified):hover .edit-icon path,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.modified):hover .edit-icon path {
+    fill: #000000 !important;
+    fill-opacity: 0.55 !important;
+}
+
+/* Tooltip styles for forecast info icons */
+.tooltip-container {
+    position: relative;
+    display: inline-block;
+    margin-left: 4px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.tooltip-container .tooltip {
+    visibility: hidden;
+    width: 305px;
+    background-color: #333;
+    color: white;
+    text-align: left;
+    border-radius: 6px;
+    padding: 16px;
+    position: absolute;
+    z-index: 2000 !important;
+    top: 50%;
+    left: calc(100% + 16px);
+    transform: translateY(-50%);
+    opacity: 0;
+    transition: opacity 0.3s;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+}
+
+/* Higher z-index for the last forecast week tooltip to ensure it's above DOC header */
+.projections-table thead th.forecast-week:last-of-type .tooltip-container .tooltip,
+.projections-table thead th.forecast-week:nth-last-child(2) .tooltip-container .tooltip {
+    z-index: 10000 !important;
+}
+
+/* Triángulo a la izquierda del tooltip - ajustado para la nueva posición */
+.tooltip-container .tooltip::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: -8px;
+    transform: translateY(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: transparent #333 transparent transparent;
+}
+
+.tooltip-container .tooltip p {
+    margin: 0;
+    color: white;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Specific height adjustment for purchase-info tooltip (Compra sugerida) */
+.tooltip-container:has(.purchase-info-icon) .tooltip {
+    height: auto !important;
+    white-space: normal !important;
+}
+
+
+
+/* Week 1 tooltip - shorter content (80px minimum) */
+.tooltip-container:has(.purchase-info-icon) .purchase-info-tooltip-week1,
+.tooltip-container .purchase-info-tooltip-week1 {
+    min-height: 80px !important;
+}
+
+/* Other weeks tooltip - longer content (188px minimum) */
+.tooltip-container:has(.purchase-info-icon) .purchase-info-tooltip-other,
+.tooltip-container .purchase-info-tooltip-other {
+    min-height: 188px !important;
+}
+
+/* Ensure purchase tooltip paragraphs have proper spacing */
+.tooltip-container:has(.purchase-info-icon) .tooltip p:not(:last-child),
+.tooltip-container .purchase-info-tooltip p:not(:last-child),
+.tooltip-container .purchase-info-tooltip-week1 p:not(:last-child),
+.tooltip-container .purchase-info-tooltip-other p:not(:last-child) {
+    margin-bottom: 8px;
+}
+
+/* Adjust arrow position for purchase tooltips */
+.tooltip-container:has(.purchase-info-icon) .tooltip::after,
+.tooltip-container .purchase-info-tooltip::after {
+    top: 40% !important;
+}
+
+/* Arrow position for week 1 tooltip (shorter height) */
+.tooltip-container .purchase-info-tooltip-week1::after {
+    top: 50% !important;
+}
+
+/* Arrow position for other weeks tooltip (taller height) */
+.tooltip-container .purchase-info-tooltip-other::after {
+    top: 40% !important;
+}
+
+
+
+/* Arrow for left-positioned tooltips */
+.tooltip-container .tooltip.tooltip-left::after {
+    left: auto;
+    right: -5px;
+    border-color: transparent transparent transparent #333;
+}
+
+.tooltip-container:hover .tooltip {
+    visibility: visible;
+    opacity: 1;
+}
+
+.forecast-info-icon,
+.purchase-info-icon,
+.periodo-info-icon {
+    transition: opacity 0.2s ease;
+}
+
+.tooltip-container:hover .forecast-info-icon,
+.tooltip-container:hover .purchase-info-icon,
+.tooltip-container:hover .periodo-info-icon {
+    opacity: 0.8;
+}
+
+/* Columns Dropdown */
+.columns-dropdown {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    right: 0 !important;
+    width: 320px !important;
+    height: 508px !important;
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.15) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12) !important;
+    z-index: 10000 !important; /* Increased z-index to ensure visibility */
+    display: none; /* Starts hidden - no !important so JS can override */
+    flex-direction: column !important;
+    overflow: hidden !important;
+}
+
+.columns-dropdown-header {
+    flex-shrink: 0;
+    padding: 16px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.15);
+    background: #FFFFFF;
+}
+
+.columns-search-container {
+    /* Searchbox Simple */
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    padding: 8px 16px !important;
+    gap: 8px !important;
+    
+    position: relative !important;
+    width: 288px !important;
+    height: 32px !important;
+    
+    background: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.25) !important;
+    border-radius: 32px !important;
+    box-sizing: border-box !important;
+    transition: border-color 0.2s ease !important;
+}
+
+.columns-search-container:focus-within {
+    border: 2px solid #3483FA !important;
+    padding: 7px 15px !important; /* Adjust padding to compensate for thicker border */
+}
+
+.columns-search-container .search-icon {
+    flex-shrink: 0 !important;
+    width: 16px !important;
+    height: 16px !important;
+    opacity: 0.55 !important;
+}
+
+.columns-search-field {
+    flex: 1 !important;
+    border: none !important;
+    background: transparent !important;
+    outline: none !important;
+    font-family: 'Proxima Nova', sans-serif !important;
+    font-size: 14px !important;
+    line-height: 18px !important;
+    color: #000000 !important;
+    height: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.columns-search-field::placeholder {
+    color: rgba(0, 0, 0, 0.55);
+}
+
+.columns-dropdown-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 8px 0;
+}
+
+.columns-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.andes-list__group--header {
+    padding: 12px 16px 8px 16px;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 16px;
+    color: rgba(0, 0, 0, 0.55);
+    letter-spacing: 0.5px;
+    background: transparent;
+    border: none;
+    margin: 0;
+}
+
+.columns-divider {
+    width: 100%;
+    height: 1px;
+    background-color: rgba(0, 0, 0, 0.25);
+    margin: 8px 0;
+    border: none;
+    display: block;
+    flex-shrink: 0;
+}
+
+.columns-count {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.columns-chevron {
+    transition: transform 0.2s ease;
+}
+
+.columns-button.dropdown-open .columns-chevron {
+    transform: rotate(180deg);
+}
+
+.column-item {
+    height: 48px;
+    display: flex;
+    align-items: center;
+    transition: background-color 0.2s ease;
+}
+
+.column-item:hover {
+    background-color: rgba(0, 0, 0, 0.04);
+}
+
+.column-checkbox {
+    display: flex;
+    align-items: center;
+    height: 48px;
+    padding: 0 16px;
+    cursor: pointer;
+    user-select: none;
+    gap: 12px;
+    width: 100%;
+}
+
+.column-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.column-checkbox .checkmark {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #FFFFFF;
+    transition: all 0.2s ease;
+}
+
+.column-checkbox input[type="checkbox"]:checked + .checkmark {
+    background: #3483FA;
+    border-color: #3483FA;
+    background-image: url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAiIGhlaWdodD0iOCIgdmlld0JveD0iMCAwIDEwIDgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0zLjc4ODM1IDUuMzk1OTlMOC4zNjUgMC44MTkzMzZMOS4zOTM1MiAxLjg0Nzg1TDMuNzg4MzUgNy40NTMwMkwuNjA3NDIyIDQuMjcyMUMxLjYzNTkyIDMuMjQzNTggTDMuNzg4MzUgNS4zOTU5OVoiIGZpbGw9IndoaXRlIi8+Cjwvc3ZnPgo=');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 10px 8px;
+}
+
+.column-checkbox .column-name {
+    flex: 1;
+    font-family: 'Proxima Nova', sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+    color: #000000;
+}
+
+/* Position dropdown relative to columns-section */
+.columns-section {
+    position: relative;
+}
+
+/* El input mantiene su comportamiento normal dentro del wrapper */
+
+/* Readonly inputs styling */
+.projections-table tbody td input.readonly {
+    background-color: rgba(0,0,0,0.04) !important;
+    border: 1px dashed rgba(0,0,0,0.25) !important;
+    color: rgba(0,0,0,0.55) !important;
+    cursor: not-allowed !important;
+}
+
+.projections-table tbody td input.readonly:hover {
+    border-color: rgba(0,0,0,0.25) !important;
+}
+
+/* Non-editable inputs - look normal but prevent editing */
+.projections-table tbody td input.non-editable {
+    background-color: transparent !important;
+    border: none !important;
+    color: inherit !important;
+    cursor: default !important;
+    pointer-events: none !important; /* Prevent all interactions */
+}
+
+/* Enhanced disabled state */
+.disabled-cell {
+    color: rgba(0, 0, 0, 0.55);
+    cursor: not-allowed;
+    background-color: #f8f9fa;
+}
+
+/* Enhanced input styling for forecast and purchase */
+.projections-table input[type="number"],
+.projections-table input[type="text"].forecast-input {
+    width: 80px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    padding: 6px 8px;
+    text-align: center;
+    font-size: 13px;
+    background: #fff;
+    transition: border-color 0.2s ease;
+}
+
+.projections-table input[type="number"]:focus,
+.projections-table input[type="text"].forecast-input:focus {
+    outline: none;
+    border-color: #3483fa;
+    box-shadow: 0 0 0 2px rgba(52, 131, 250, 0.1);
+}
+
+.projections-table input[type="number"]:disabled {
+    background-color: #f5f5f5;
+    color: rgba(0, 0, 0, 0.55);
+    cursor: not-allowed;
+    border-style: dashed;
+}
+
+
+
+
+
+.header-date {
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(0,0,0,0.55);
+    display: block;
+    margin-top: 4px;
+}
+
+
+
+.product-header .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Distribute text left, icon right */
+    width: 100%;
+    z-index: 501; /* Even higher z-index for content */
+    position: relative;
+}
+
+.product-cell .product-name {
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%; /* Usar todo el ancho disponible del contenedor */
+    max-width: 100%; /* Usar todo el ancho disponible (el padding ya está en el contenedor padre) */
+    display: block;
+    box-sizing: border-box;
+    min-width: 0; /* Permitir que se contraiga cuando sea necesario */
+}
+
+.product-cell .product-sku {
+    color: rgba(0,0,0,0.9);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%; /* Usar todo el ancho disponible */
+    max-width: 100%; /* Usar todo el ancho disponible (el padding ya está en el contenedor padre) */
+    font-size: 14px;
+    margin-top: 4px;
+    display: block;
+    box-sizing: border-box;
+    min-width: 0; /* Permitir que se contraiga cuando sea necesario */
+}
+
+.product-new {
+    font-size: 14px;
+    font-weight: normal;
+    color: rgba(0, 0, 0, 0.55);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: inline-block;
+    margin-bottom: 4px;
+    align-self: flex-start;
+    flex-shrink: 0;
+}
+
+.product-reactivated {
+    font-size: 14px;
+    font-weight: normal;
+    color: rgba(0, 0, 0, 0.55);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: inline-block;
+    margin-bottom: 4px;
+    align-self: flex-start;
+    flex-shrink: 0;
+}
+
+/* Updated classes for product labels */
+.product-label.nuevo {
+    font-size: 14px;
+    font-weight: normal;
+    color: rgba(0, 0, 0, 0.55);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: inline-block;
+    margin-bottom: 4px;
+    align-self: flex-start;
+    flex-shrink: 0;
+}
+
+.product-label.reactivado {
+    font-size: 14px;
+    font-weight: normal;
+    color: rgba(0, 0, 0, 0.55);
+    text-transform: uppercase;
+    white-space: nowrap;
+    display: inline-block;
+    margin-bottom: 4px;
+    align-self: flex-start;
+    flex-shrink: 0;
+}
+
+.projections-table input[type="number"] {
+    width: 60px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    padding: 8px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.projections-table input:read-only {
+    background-color: #f0f0f0;
+    border-style: dashed;
+    color: #555;
+    text-align: center;
+}
+
+.projections-table .purchase-head {
+    background-color: #e0eaff;
+}
+
+
+
+/* Proxima Nova Font - Using system fonts and Inter as fallback */
+@font-face {
+    font-family: 'Proxima Nova';
+    src: local('Proxima Nova'), local('ProximaNova-Regular'), local('Segoe UI'), local('Helvetica Neue'), local('Arial'), sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+@font-face {
+    font-family: 'Proxima Nova';
+    src: local('Proxima Nova Semibold'), local('ProximaNova-Semibold'), local('Segoe UI Semibold'), local('Helvetica Neue'), local('Arial'), sans-serif;
+    font-weight: 600;
+    font-style: normal;
+}
+
+/* Fallback font stack for better typography */
+.font-fallback {
+    font-family: 'Proxima Nova', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Forecast main title "Forecast de venta" - moved to end */
+.projections-table .forecast-main-header {
+    text-align: left;
+    height: 22px; /* Reduced title space to eliminate white space */
+    display: flex;
+    align-items: center;
+    padding-left: 12px;
+    font-weight: 600;
+    font-size: 14px;
+    background-color: #E5E5E5;
+    border-bottom: 1px solid #d0d0d0;
+    flex-shrink: 0;
+}
+
+/* =================== NUEVOS FORMULARIOS STYLES =================== */
+
+/* Lead Time and Supplier specific styles */
+.leadtime-section, .supplier-section, .analysis-section {
+    margin-bottom: 24px;
+}
+
+.leadtime-info, .supplier-info {
+    background-color: #F5F5F5;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 16px;
+}
+
+.info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.info-row:last-child {
+    margin-bottom: 0;
+}
+
+.info-row .label {
+    font-weight: 600;
+    color: rgba(0, 0, 0, 0.9);
+}
+
+.info-row .value {
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+/* Pills enhancement for multiple types */
+.pills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pill {
+    background-color: rgba(52, 131, 250, 0.1);
+    color: #3483FA;
+    padding: 4px 12px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* =================== FOOTER MODIFICACIONES STYLES =================== */
+
+/* Animación suave para cambios de footer */
+.page-footer .footer-content {
+    transition: all 0.3s ease;
+}
+
+/* =================== FORECAST CONDITIONS FORM STYLES =================== */
+
+/* Los errores usan el mismo sistema de clases que el formulario original */
+/* No necesitamos estilos especiales, usa los existentes .helper-text y .justification-section.error */
+
+/* =================== MOTIVE TITLE AND SUBTITLE STYLES =================== */
+
+/* Estilos para títulos y subtítulos de motivos */
+.motive-title {
+    font-size: 16px;
+    color: #000000;
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.motive-subtitle {
+    font-size: 14px;
+    color: rgba(0, 0, 0, 0.55);
+    font-weight: 400;
+    line-height: 1.2;
+    margin-top: 0;
+}
+
+.option {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.option input[type="checkbox"] {
+    margin-top: 2px; /* Alineación fina con el título */
+    flex-shrink: 0;
+}
+
+.option label {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    flex: 1;
+}
+
+/* =================== FOOTER PARA TODOS LOS FORMULARIOS =================== */
+/* Asegurar que el footer sea visible para todos los formularios */
+
+
+body:has(#forecast-create-btn) .page-footer,
+body:has(#combined-create-btn) .page-footer,
+body:has(#leadtime-create-btn) .page-footer,
+body:has(#mixer-create-btn) .page-footer,
+body:has(#analysis-link) .page-footer {
+    display: block !important;
+}
+
+/* Override: Keep footer hidden when it has the hidden class */
+body:has(#leadtime-create-btn) .page-footer.hidden {
+    transform: translateY(100%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Footer animation styles */
+.page-footer {
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* When footer is shown, ensure smooth slide up animation */
+.page-footer:not(.hidden) {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+/* Agregar padding inferior al contenido principal para evitar superposición */
+.main-container {
+    padding-bottom: 100px !important;
+}
+
+/* =================== TOOLTIP LINK SUGGESTION STYLES =================== */
+
+.link-tooltip {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    padding: 12px;
+    margin-top: 4px;
+    z-index: 1000;
+    display: none;
+    animation: tooltipFadeIn 0.2s ease-out;
+}
+
+@keyframes tooltipFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.link-tooltip.show {
+    display: block;
+}
+
+.tooltip-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.tooltip-text {
+    font-size: 13px;
+    color: rgba(0, 0, 0, 0.7);
+    font-weight: 500;
+}
+
+.tooltip-link {
+    font-size: 12px;
+    color: #3483fa;
+    background-color: #f8faff;
+    padding: 8px 10px;
+    border-radius: 4px;
+    border: 1px solid #e3f2fd;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    word-break: break-all;
+    text-decoration: none;
+}
+
+.tooltip-link:hover {
+    background-color: #3483fa;
+    color: white;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 8px rgba(52, 131, 250, 0.2);
+}
+
+.input-container {
+    position: relative;
+}
+
+/* =================== FIN NUEVOS FORMULARIOS STYLES =================== */
+
+/* =================== PRODUCT NAME TOOLTIP STYLES =================== */
+
+.product-name-tooltip-container {
+    position: relative;
+    display: inline-block;
+    cursor: pointer;
+}
+
+.product-name-tooltip-container .product-name-tooltip {
+    display: none;
+    position: fixed;
+    width: 305px; /* Back to original width */
+    min-height: 48px;
+    max-height: 80px;
+    background-color: #333;
+    color: white;
+    text-align: left;
+    border-radius: 6px;
+    padding: 16px; /* Back to original padding */
+    z-index: 50000;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    box-sizing: border-box;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    pointer-events: none;
+    white-space: normal;
+    overflow: hidden;
+}
+
+.product-name-tooltip-container .product-name-tooltip.show {
+    display: block; /* Back to block display for content */
+}
+
+/* Triangle SVG positioned on left edge */
+.product-name-tooltip-container .product-name-tooltip .tooltip-triangle {
+    position: fixed;
+    /* Position will be calculated dynamically by JavaScript */
+    z-index: 50001; /* Above tooltip */
+}
+
+/* Content wrapper styles */
+.product-name-tooltip-container .product-name-tooltip .tooltip-content {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Product name tooltip styles completed */
+
+/* =================== FIN PRODUCT NAME TOOLTIP STYLES =================== */
+
+/* =================== PURCHASE FOCUS TOOLTIP STYLES =================== */
+
+.purchase-focus-tooltip {
+    position: fixed;
+    width: 324px;
+    background: #000000;
+    color: white;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 999999 !important;
+    display: none;
+    pointer-events: none;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.purchase-focus-tooltip ul {
+    margin: 0;
+    padding: 0 0 0 16px;
+    list-style-type: disc;
+}
+
+.purchase-focus-tooltip li {
+    margin: 0 0 8px 0;
+    padding: 0;
+    line-height: 1.4;
+}
+
+.purchase-focus-tooltip li:last-child {
+    margin-bottom: 0;
+}
+
+.purchase-focus-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: #000000 transparent transparent transparent;
+}
+
+.purchase-focus-tooltip.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* =================== ERROR STATES FOR PURCHASE CELLS =================== */
+
+/* Error icon - reemplaza el modified dot (SOLO para celdas de tabla) */
+.projections-table .error-icon {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+    z-index: 2;
+    display: none;
+}
+
+/* Show error icon when input has error */
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.error) .error-icon,
+.projections-table tbody td.purchase-days-cell-editable:has(input.error) .error-icon,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.error) .error-icon {
+    display: block;
+}
+
+/* FALLBACK: Show error icon for browsers that don't support :has() */
+.projections-table tbody td.purchase-suggested-cell-editable.error .error-icon,
+.projections-table tbody td.purchase-days-cell-editable.error .error-icon,
+.projections-table tbody td.purchase-leadtime-cell-editable.error .error-icon {
+    display: block;
+}
+
+/* Hide modified dot when showing error AND only if it's visible */
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.error) .modified-dot[style*="block"],
+.projections-table tbody td.purchase-days-cell-editable:has(input.error) .modified-dot[style*="block"],
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.error) .modified-dot[style*="block"] {
+    display: none !important;
+}
+
+/* Error hover state - border 1px red */
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.error):hover,
+.projections-table tbody td.purchase-days-cell-editable:has(input.error):hover,
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.error):hover {
+    border: 1px solid #F23D4F !important;
+}
+
+/* FALLBACK: Error styles for browsers that don't support :has() */
+.projections-table tbody td.purchase-suggested-cell-editable.error,
+.projections-table tbody td.purchase-days-cell-editable.error,
+.projections-table tbody td.purchase-leadtime-cell-editable.error {
+    border: 1px solid #F23D4F !important;
+}
+
+.projections-table tbody td.purchase-suggested-cell-editable.error:hover,
+.projections-table tbody td.purchase-days-cell-editable.error:hover,
+.projections-table tbody td.purchase-leadtime-cell-editable.error:hover {
+    border: 1px solid #F23D4F !important;
+}
+
+/* Error focus state - border 2px red with higher specificity */
+.projections-table tbody td.purchase-suggested-cell-editable:has(input.error:focus),
+.projections-table tbody td.purchase-days-cell-editable:has(input.error:focus),
+.projections-table tbody td.purchase-leadtime-cell-editable:has(input.error:focus) {
+    border: 2px solid #F23D4F !important;
+    padding: 0 23px !important; /* Adjust padding to compensate for thicker border */
+    outline: none !important; /* Override blue outline */
+    outline-offset: 0 !important; /* Override blue outline offset */
+}
+
+/* FALLBACK: Error focus styles for browsers that don't support :has() */
+.projections-table tbody td.purchase-suggested-cell-editable.error:focus-within,
+.projections-table tbody td.purchase-days-cell-editable.error:focus-within,
+.projections-table tbody td.purchase-leadtime-cell-editable.error:focus-within {
+    border: 2px solid #F23D4F !important;
+    padding: 0 23px !important;
+    outline: none !important;
+    outline-offset: 0 !important;
+}
+
+/* =================== PRODUCT ROW ERROR BORDER =================== */
+
+.product-container {
+    position: relative;
+    width: 100%;
+    height: 88px; /* Match table row height */
+    display: flex;
+    flex-direction: column;
+}
+
+.product-container .--error-border {
+    background-color: #f23d4f;
+    height: 88px;
+    position: absolute;
+    top: 0;
+    width: 3px;
+    left: -24px; /* Adjusted from -18px to -24px */
+    z-index: 10;
+    display: none;
+}
+
+.product-container .--error-border.show {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+}
+
+/* =================== PURCHASE ERROR TOOLTIP STYLES =================== */
+
+.purchase-error-tooltip {
+    position: fixed;
+    width: 324px;
+    background: #000000;
+    color: white;
+    border-radius: 6px;
+    padding: 12px;
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    z-index: 999999 !important;
+    display: none;
+    pointer-events: none;
+    box-sizing: border-box;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+.purchase-error-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 8px;
+    border-style: solid;
+    border-color: #000000 transparent transparent transparent;
+}
+
+.purchase-error-tooltip.show {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+/* =================== FIN ERROR STATES =================== */
+
+/* =================== MENSAJE EXPANDIDO STYLES =================== */
+
+/* Contenido expandido del mensaje */
+.message-expanded-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    width: 100%;
+    margin-top: 8px; /* 8px de separación entre título y listado de SKUs */
+}
+
+/* Cuando está expandido, el contenedor expandible ocupa todo el ancho */
+.message-expandable:has(.message-expanded-content[style*="flex"]) {
+    width: 100%;
+}
+
+/* Alternativa sin :has() para mayor compatibilidad */
+.message-expandable.expanded {
+    width: 100%;
+}
+
+.message-sku-list {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: rgba(0, 0, 0, 0.9);
+    word-wrap: break-word;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.sku-recommendation-text {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 18px;
+    color: rgba(0, 0, 0, 0.9);
+    margin: 8px 0 0 0; /* 8px de margen superior para crear espacio */
+}
+
+
+.message-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.scarlet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    height: 32px;
+    padding: 7px 12px 9px 12px;
+    border-radius: 5px;
+    border: none;
+    background: transparent;
+    cursor: pointer; /* Mantiene apariencia clickeable pero sin funcionalidad */
+    transition: background-color 0.2s ease;
+}
+
+.scarlet-btn span {
+    font-family: 'Proxima Nova', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 16px;
+    color: #3483FA;
+    text-align: center;
+}
+
+.scarlet-btn:hover {
+    background-color: rgba(52, 131, 250, 0.1);
+}
+
+/* =================== FIN MENSAJE EXPANDIDO STYLES =================== */
+
+/* =================== SUPPLIER CELL STYLES =================== */
+
+.purchase-supplier-cell {
+    vertical-align: middle;
+    padding: 8px 12px;
+    line-height: 1.2;
+}
+
+.supplier-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+    margin-bottom: 2px;
+    max-width: 100%;
+}
+
+.supplier-id {
+    font-size: 14px;
+    font-weight: 400;
+    color: #666;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+/* =================== FIN SUPPLIER CELL STYLES =================== */
+
+/* Supplier cell with chevron styles */
+.purchase-supplier-cell.supplier-with-chevron {
+    padding: 0 24px !important; /* Mantiene padding original */
+    position: relative;
+}
+
+.purchase-supplier-cell.supplier-with-chevron .supplier-content {
+    display: flex;
+    flex-direction: column;
+    padding-right: 24px; /* Espacio para el chevron */
+    min-width: 0;
+}
+
+.purchase-supplier-cell.supplier-with-chevron .supplier-chevron {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 16px;
+    height: 16px;
+}
+
+.purchase-supplier-cell.supplier-with-chevron .modified-dot {
+    position: absolute;
+    top: 8px;
+    right: 28px;
+    z-index: 10;
+}
+
+/* Hover state for supplier cells with chevron */
+.purchase-supplier-cell.supplier-with-chevron:hover {
+    border-color: rgba(0, 0, 0, 0.55) !important;
+}
+
+.purchase-supplier-cell.supplier-with-chevron:hover .supplier-chevron path {
+    fill-opacity: 0.55;
+}
+
+/* Focus state for supplier cells with chevron */
+.purchase-supplier-cell.supplier-with-chevron:focus-within {
+    border: 2px solid #3483FA !important;
+    outline: none !important;
+}
+
+/* Supplier dropdown styles */
+.supplier-dropdown {
+    position: fixed;
+    background: #ffffff;
+    border-radius: 6px;
+    box-shadow: 0px 6px 16px 0px rgba(0, 0, 0, 0.1);
+    padding: 2px 0;
+    z-index: 999999 !important;
+    display: none;
+    min-width: 200px;
+}
+
+.supplier-dropdown.show {
+    display: block;
+}
+
+.supplier-dropdown-option {
+    padding: 3px 0;
+    cursor: pointer;
+    position: relative;
+}
+
+.supplier-dropdown-option-content {
+    display: flex;
+    flex-direction: column;
+    padding: 14px 16px;
+    font-family: 'Proxima Nova', sans-serif;
+    position: relative;
+}
+
+.supplier-dropdown-name {
+    font-size: 14px;
+    line-height: 18px;
+    margin-bottom: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.supplier-dropdown-id {
+    font-size: 14px;
+    line-height: 18px;
+    font-weight: 400;
+    color: #666;
+}
+
+.supplier-dropdown-option.selected .supplier-dropdown-name {
+    color: #3483FA;
+    font-weight: 600;
+}
+
+.supplier-dropdown-option.selected .supplier-dropdown-id {
+    color: #666;
+    font-weight: 400;
+}
+
+.supplier-dropdown-option:not(.selected) .supplier-dropdown-name {
+    color: rgba(0, 0, 0, 0.9);
+    font-weight: 400;
+}
+
+.supplier-dropdown-option:not(.selected) .supplier-dropdown-id {
+    color: #666;
+    font-weight: 400;
+}
+
+.supplier-dropdown-option.selected::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 2px;
+    bottom: 2px;
+    width: 2px;
+    background-color: #3483FA;
+    border-radius: 1px;
+}
+
+.supplier-dropdown-option:hover .supplier-dropdown-option-content {
+    background-color: #f5f5f5;
+}
+
+/* Fallback for browsers that don't support :has() */
+.tooltip-container .purchase-info-tooltip {
+    height: auto !important;
+    white-space: normal !important;
+    font-size: 15px !important;
+}
+
+/* Ensure purchase tooltip text has correct font size */
+.tooltip-container .purchase-info-tooltip p {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+.tooltip-container .purchase-info-tooltip strong {
+    font-size: 15px !important;
+    font-weight: 600 !important;
+}
+
+
+

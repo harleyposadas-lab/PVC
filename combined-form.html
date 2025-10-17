@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Justificación Combinada</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-content">
+            <div class="navbar-left">
+                <img src="https://http2.mlstatic.com/frontend-assets/ml-web-navigation/ui-navigation/5.21.22/mercadolibre/logo__large_plus.png" alt="Mercado Libre" class="logo">
+                <div class="tool-name">Buying Portal</div>
+            </div>
+            <div class="navbar-right">
+                <div class="site-selector">
+                    <svg class="flag" width="60" height="24" viewBox="0 0 60 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect y="3" width="24" height="17.28" rx="1.728" fill="white"></rect>
+                        <mask id="mask0_5391_164030" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="3" width="24" height="18">
+                        <rect y="3" width="24" height="17.28" rx="1.728" fill="white"></rect>
+                        </mask>
+                        <g mask="url(#mask0_5391_164030)">
+                        <rect y="3" width="24" height="17.28" fill="#05AB41"></rect>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M3.02484 12.1222C2.67641 11.8949 2.67641 11.3845 3.02484 11.1573L11.6848 5.50895C11.876 5.38422 12.1229 5.38422 12.3141 5.50895L20.974 11.1573C21.3225 11.3845 21.3225 11.8949 20.974 12.1222L12.3141 17.7705C12.1229 17.8952 11.876 17.8952 11.6848 17.7705L3.02484 12.1222Z" fill="#FDD216"></path>
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 15.6724C14.2091 15.6724 16 13.8672 16 11.6404C16 9.41359 14.2091 7.6084 12 7.6084C9.79086 7.6084 8 9.41359 8 11.6404C8 13.8672 9.79086 15.6724 12 15.6724Z" fill="#053087"></path>
+                        <mask id="mask1_5391_164030" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="8" y="7" width="8" height="9">
+                        <path fill-rule="evenodd" clip-rule="evenodd" d="M12 15.6724C14.2091 15.6724 16 13.8672 16 11.6404C16 9.41359 14.2091 7.6084 12 7.6084C9.79086 7.6084 8 9.41359 8 11.6404C8 13.8672 9.79086 15.6724 12 15.6724Z" fill="white"></path>
+                        </mask>
+                        <g mask="url(#mask1_5391_164030)">
+                        <path d="M7.52546 10.5865C8.15349 10.0739 10.1801 10.5595 12.0718 11.0682C13.9636 11.5768 15.9367 12.643 16.439 13.2684" stroke="white" stroke-width="1.152" stroke-linecap="square"></path>
+                        </g>
+                        </g>
+                        <path d="M41.8103 16V8.314L38.6323 16H38.1563L34.9923 8.314V16H33.8303V6.662H35.4963L38.3943 13.69L41.3063 6.662H42.9723V16H41.8103ZM45.1506 16V6.662H46.3126V14.964H50.6526V16H45.1506ZM52.2873 16V6.662H56.4453C58.0693 6.662 59.0633 7.642 59.0633 9.042C59.0633 10.218 58.2793 11.002 57.4253 11.184C58.4193 11.338 59.2453 12.36 59.2453 13.48C59.2453 14.978 58.2513 16 56.5433 16H52.2873ZM53.4493 10.708H56.2493C57.2993 10.708 57.8593 10.064 57.8593 9.21C57.8593 8.37 57.2993 7.698 56.2493 7.698H53.4493V10.708ZM53.4493 14.964H56.3053C57.3973 14.964 58.0413 14.348 58.0413 13.354C58.0413 12.5 57.4533 11.744 56.3053 11.744H53.4493V14.964Z" fill="black" fill-opacity="0.9"></path>
+                    </svg>
+                    <svg class="chevron-down-nav" width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.20204 6.75597L9.99767 11.5516L14.7983 6.75098L15.6468 7.5995L9.99767 13.2487L4.35352 7.6045L5.20204 6.75597Z" fill="rgba(0,0,0,0.9)"></path>
+                    </svg>
+                </div>
+                <div class="profile-menu">
+                    <div class="avatar">
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M14.2084 7.59841C14.2084 9.91938 12.3269 11.8009 10.0059 11.8009C7.68497 11.8009 5.80345 9.91938 5.80345 7.59841C5.80345 5.27743 7.68497 3.39591 10.0059 3.39591C12.3269 3.39591 14.2084 5.27743 14.2084 7.59841ZM7.00345 7.59841C7.00345 9.25664 8.34771 10.6009 10.0059 10.6009C11.6642 10.6009 13.0084 9.25664 13.0084 7.59841C13.0084 5.94017 11.6642 4.59591 10.0059 4.59591C8.34771 4.59591 7.00345 5.94017 7.00345 7.59841Z" fill="black" fill-opacity="0.55"/>
+                            <path fill-rule="evenodd" clip-rule="evenodd" d="M10 19.0039C14.9706 19.0039 19 14.9745 19 10.0039C19 5.03334 14.9706 1.00391 10 1.00391C5.02944 1.00391 1 5.03334 1 10.0039C1 14.9745 5.02944 19.0039 10 19.0039ZM3.89682 14.8615C2.83474 13.5288 2.2 11.8405 2.2 10.0039C2.2 5.69608 5.69218 2.20391 10 2.20391C14.3078 2.20391 17.8 5.69608 17.8 10.0039C17.8 11.8424 17.164 13.5322 16.0999 14.8655C15.7812 13.7875 14.7836 13.0009 13.6023 13.0009H6.38348C5.20614 13.0009 4.21221 13.7861 3.89682 14.8615ZM4.99242 15.9845C6.3473 17.1201 8.0938 17.8039 10 17.8039C11.9057 17.8039 13.6517 17.1205 15.0064 15.9854V15.605C15.0064 14.8296 14.3778 14.2009 13.6023 14.2009H6.38348C5.61522 14.2009 4.99242 14.8237 4.99242 15.592V15.9845Z" fill="black" fill-opacity="0.55"/>
+                        </svg>
+                    </div>
+                    <span>Username</span>
+                    <svg class="chevron-down-nav" width="16" height="16" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M5.20204 6.75597L9.99767 11.5516L14.7983 6.75098L15.6468 7.5995L9.99767 13.2487L4.35352 7.6045L5.20204 6.75597Z" fill="rgba(0,0,0,0.9)"></path>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="layout">
+        <main class="main-container">
+            <div class="body-container form-body-container">
+                <header class="page-header">
+                    <a href="Proyector_de_ventas_y_compras.html" class="breadcrumb" id="back-button">
+                        <svg class="chevron-left" width="12" height="12" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5.20204 6.75597L9.99767 11.5516L14.7983 6.75098L15.6468 7.5995L9.99767 13.2487L4.35352 7.6045L5.20204 6.75597Z" fill="#3483FA"></path>
+                        </svg>
+                        <span>Volver</span>
+                    </a>
+                    <div class="title-group">
+                        <h1>Justificación de proyección</h1>
+                        <p class="subtitle">Completa el formulario para 1 proveedor</p>
+                    </div>
+                </header>
+
+                <div class="content">
+                    <div class="provider-header">
+                        <div class="provider-info-row">
+                            <h2>JCS BRASIL ELECTRODOMESTICOS S.A.</h2>
+                            <div class="divider"></div>
+                            <span>Productos 1</span>
+                        </div>
+                    </div>
+                    <form class="form">
+                        <div class="card">
+                            <!-- Variables proyectadas section -->
+                            <div class="card-body">
+                                <div class="projected-variables">
+                                    <h3>Variables proyectadas</h3>
+                                    <div class="pills">
+                                        <!-- Pills generados dinámicamente via JavaScript -->
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Divider -->
+                            <div class="divider-horizontal"></div>
+                            
+                            <!-- Dropdown section -->
+                            <div class="card-body dropdown-section">
+                                <div class="motive-dropdown-container">
+                                     <label for="combined-motive-selector" class="form-label">Selecciona los motivos de la modificación simultanea</label>
+                                    <div class="motive-selector" id="combined-motive-selector-input" tabindex="0">
+                                        <div class="tags">
+                                        </div>
+                                        <svg class="chevron-down" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <path d="M5.20204 6.75597L9.99767 11.5516L14.7983 6.75098L15.6468 7.5995L9.99767 13.2487L4.35352 7.6045L5.20204 6.75597Z" fill="#3483FA"/>
+                                        </svg>
+                                     </div>
+                                    <div class="motive-options" id="combined-motive-options-list">
+                                        <div class="option">
+                                            <input type="checkbox" id="combined-motivo1" name="combined-motivos" value="Compra de productos con aging con incremento de ventas">
+                                            <label for="combined-motivo1">Compra de productos con aging con incremento de ventas</label>
+                                        </div>
+                                        <div class="option">
+                                            <input type="checkbox" id="combined-motivo2" name="combined-motivos" value="Compra de oportunidad con incremento en las ventas">
+                                            <label for="combined-motivo2">Compra de oportunidad con incremento en las ventas</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" id="confirm-combined-motives" class="button primary" disabled>Confirmar</button>
+                            </div>
+                        </div>
+
+                        <div id="combined-opportunity-card" class="card hidden">
+                            <div class="card-header">
+                                <h3>Compra de oportunidad</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="justification-section">
+                                    <p class="section-subtitle">Selecciona los casos que apliquen (obligatorio)</p>
+                                    <div class="checkbox-grid">
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp1"> <label for="comb-opp1">Subió el costo de la oferta del proveedor</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp2"> <label for="comb-opp2">Bajó el costo de la oferta del proveedor</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp3"> <label for="comb-opp3">Acuerdo sellout aprobado</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp4"> <label for="comb-opp4">Acuerdo sellout sin aprobar</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp5"> <label for="comb-opp5">Asegurar stock del producto</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp6"> <label for="comb-opp6">Productos que dejarán de comercializarse</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp7"> <label for="comb-opp7">Acuerdo por compra o volume incentive aprobado</label></div>
+                                    <div class="checkbox-option"><input type="checkbox" id="comb-opp8"> <label for="comb-opp8">Acuerdo por compra o volume incentive sin aprobar</label></div>
+                                    <div class="checkbox-option-other-condition">
+                                        <div class="checkbox-main">
+                                            <input type="checkbox" id="comb-opp9"> 
+                                            <label for="comb-opp9">Otra condición</label>
+                                        </div>
+                                        <div class="other-condition-input">
+                                            <h4 class="field-label">Escribe el otro caso</h4>
+                                            <input type="text" id="combined-other-condition-text" disabled>
+                                            <div class="helper-text error-message other-condition-error">
+                                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect y="3" width="12" height="12" rx="6" fill="#F23D4F"/><path d="M6.72725 5.90918H5.27271L5.45452 9.90918H6.54543L6.72725 5.90918Z" fill="white"/><path d="M5.99998 10.6365C6.40164 10.6365 6.72725 10.9621 6.72725 11.3637C6.72725 11.7654 6.40164 12.091 5.99998 12.091C5.59832 12.091 5.27271 11.7654 5.27271 11.3637C5.27271 10.9621 5.59832 10.6365 5.99998 10.6365Z" fill="white"/></svg>
+                                                <span>Este campo es obligatorio.</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="opportunity-error-message">
+                                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                            <rect width="12" height="12" rx="6" fill="#F23D4F"/>
+                                            <path d="M6.72701 2.90918H5.27246L5.45428 6.90918H6.54519L6.72701 2.90918Z" fill="white"/>
+                                            <path d="M5.99973 7.63645C6.4014 7.63645 6.72701 7.96206 6.72701 8.36373C6.72701 8.76539 6.4014 9.091 5.99973 9.091C5.59807 9.091 5.27246 8.76539 5.27246 8.36373C5.27246 7.96206 5.59807 7.63645 5.99973 7.63645Z" fill="white"/>
+                                        </svg>
+                                        <span>Se requiere almenos una selección.</span>
+                                    </div>
+                                </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" id="confirm-combined-opportunity" class="button primary">Confirmar</button>
+                            </div>
+                        </div>
+
+                        <div id="combined-conditions-card" class="card hidden">
+                            <div class="card-header">
+                                <h3>Condiciones y riesgos de la proyección</h3>
+                            </div>
+                            <div class="card-body justification-body">
+                                <div class="justification-section">
+                                    <h4>Plan comercial</h4>
+                                    <p class="section-subtitle">Selecciona las condiciones que apliquen (opcional)</p>
+                                    <div class="checkbox-grid">
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond1"> <label for="combined-cond1">Apoyo comercial del proveedor con deals</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond2"> <label for="combined-cond2">Condiciones para ganar la Buy Box</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond3"> <label for="combined-cond3">Inversión en ads</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond4"> <label for="combined-cond4">La compra o la entrega se pueden dividir</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond5"> <label for="combined-cond5">Precio competitivo con 3P y otros competidores</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond6"> <label for="combined-cond6">Acuerdos comerciales asociados a la compra</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond7"> <label for="combined-cond7">Envio gratis</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-cond8"> <label for="combined-cond8">Financiación (pagos para el buyer)</label></div>
+                                    </div>
+                                </div>
+                                <div class="justification-section">
+                                    <h4 class="field-label">Justifica tu plan comercial</h4>
+                                    <div class="textarea-container">
+                                        <textarea id="combined-plan-comercial" maxlength="1500" required></textarea>
+                                        <div class="textarea-footer">
+                                            <div class="helper-text error-message">
+                                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect y="3" width="12" height="12" rx="6" fill="#F23D4F"/><path d="M6.72725 5.90918H5.27271L5.45452 9.90918H6.54543L6.72725 5.90918Z" fill="white"/><path d="M5.99998 10.6365C6.40164 10.6365 6.72725 10.9621 6.72725 11.3637C6.72725 11.7654 6.40164 12.091 5.99998 12.091C5.59832 12.091 5.27271 11.7654 5.27271 11.3637C5.27271 10.9621 5.59832 10.6365 5.99998 10.6365Z" fill="white"/></svg>
+                                                <span>Este campo es obligatorio.</span>
+                                            </div>
+                                            <span class="char-counter">0/1500</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="divider-horizontal"></div>
+                            <div class="card-body justification-body">
+                                <div class="justification-section">
+                                    <h4>Riesgos de la proyección</h4>
+                                    <p class="section-subtitle">Selecciona las condiciones que apliquen (opcional)</p>
+                                    <div class="checkbox-vertical">
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-risk1"> <label for="combined-risk1">Hay productos con aging</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-risk2"> <label for="combined-risk2">Altos riesgos de compra</label></div>
+                                    </div>
+                                </div>
+                                <div class="justification-section">
+                                    <h4 class="field-label">Justifica los riesgos de tu proyección</h4>
+                                    <div class="textarea-container">
+                                        <textarea id="combined-riesgos-proyeccion" maxlength="1500" required></textarea>
+                                        <div class="textarea-footer">
+                                            <div class="helper-text error-message">
+                                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect y="3" width="12" height="12" rx="6" fill="#F23D4F"/><path d="M6.72725 5.90918H5.27271L5.45452 9.90918H6.54543L6.72725 5.90918Z" fill="white"/><path d="M5.99998 10.6365C6.40164 10.6365 6.72725 10.9621 6.72725 11.3637C6.72725 11.7654 6.40164 12.091 5.99998 12.091C5.59832 12.091 5.27271 11.7654 5.27271 11.3637C5.27271 10.9621 5.59832 10.6365 5.99998 10.6365Z" fill="white"/></svg>
+                                                <span>Este campo es obligatorio.</span>
+                                            </div>
+                                            <span class="char-counter">0/1500</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="divider-horizontal"></div>
+                            <div class="card-body justification-body">
+                                <div class="justification-section">
+                                    <h4>Plan de salida</h4>
+                                    <p class="section-subtitle">Selecciona las condiciones que apliquen</p>
+                                    <div class="checkbox-vertical">
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-exit1"> <label for="combined-exit1">Apoyo comercial si no se vende la mercadería</label></div>
+                                        <div class="checkbox-option"><input type="checkbox" id="combined-exit2"> <label for="combined-exit2">Return to vendor (RTV)</label></div>
+                                    </div>
+                                </div>
+                                <div class="justification-section">
+                                    <h4 class="field-label">Justifica tu plan de salida</h4>
+                                    <div class="textarea-container">
+                                        <textarea id="combined-plan-salida" maxlength="1500" required></textarea>
+                                        <div class="textarea-footer">
+                                            <div class="helper-text error-message">
+                                                <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect y="3" width="12" height="12" rx="6" fill="#F23D4F"/><path d="M6.72725 5.90918H5.27271L5.45452 9.90918H6.54543L6.72725 5.90918Z" fill="white"/><path d="M5.99998 10.6365C6.40164 10.6365 6.72725 10.9621 6.72725 11.3637C6.72725 11.7654 6.40164 12.091 5.99998 12.091C5.59832 12.091 5.27271 11.7654 5.27271 11.3637C5.27271 10.9621 5.59832 10.6365 5.99998 10.6365Z" fill="white"/></svg>
+                                                <span>Este campo es obligatorio.</span>
+                                            </div>
+                                            <span class="char-counter">0/1500</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer">
+                                <button type="button" id="confirm-combined-conditions" class="button primary">Confirmar</button>
+                            </div>
+                        </div>
+
+                        <div id="combined-documentation-card" class="card hidden">
+                            <div class="card-header">
+                                <h3>Documentación</h3>
+                            </div>
+                            <div class="card-body">
+                                <div class="documentation-section">
+                                    <label for="combined-analysis-link" class="form-label">Copia y pega el link del simulador</label>
+                                    <div class="input-container">
+                                        <input type="url" id="combined-analysis-link">
+                                        <div class="helper-text error-message link-error">
+                                            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg"><rect y="3" width="12" height="12" rx="6" fill="#F23D4F"/><path d="M6.72725 5.90918H5.27271L5.45452 9.90918H6.54543L6.72725 5.90918Z" fill="white"/><path d="M5.99998 10.6365C6.40164 10.6365 6.72725 10.9621 6.72725 11.3637C6.72725 11.7654 6.40164 12.091 5.99998 12.091C5.59832 12.091 5.27271 11.7654 5.27271 11.3637C5.27271 10.9621 5.59832 10.6365 5.99998 10.6365Z" fill="white"/></svg>
+                                            <span>Link inválido</span>
+                                        </div>
+                                        <div class="helper-text caution-message link-caution">
+                                            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                <rect width="12" height="12" rx="6" fill="#FF7733"/>
+                                                <path d="M6.72798 2.90918H5.27344L5.45526 6.90918H6.54616L6.72798 2.90918Z" fill="white"/>
+                                                <path d="M6.00071 7.63645C6.40237 7.63645 6.72798 7.96206 6.72798 8.36373C6.72798 8.76539 6.40237 9.091 6.00071 9.091C5.59905 9.091 5.27344 8.76539 5.27344 8.36373C5.27344 7.96206 5.59905 7.63645 6.00071 7.63645Z" fill="white"/>
+                                            </svg>
+                                            <span>Recuerda habilitar los permisos de visualización de tus archivos</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="page-footer">
+        <div class="footer-content">
+            <div class="footer-info">
+                <span><span id="combined-justified-count">0</span> de <span id="combined-total-count">1</span> <span id="combined-justified-text">justificada</span></span>
+            </div>
+            <div class="footer-actions">
+                <button type="button" class="button secondary" id="combined-cancel-btn">Cancelar</button>
+                <button type="button" class="button primary" id="combined-create-btn" disabled>Crear proyección</button>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Exit Confirmation Modal -->
+    <div id="exit-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Al regresar al proyector, perderás tus justificaciones</h2>
+                </div>
+                <div class="modal-actions">
+                    <div class="button-row">
+                        <button type="button" id="confirm-exit" class="button primary">Confirmar</button>
+                        <button type="button" id="cancel-exit" class="button secondary">Volver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cancel Confirmation Modal -->
+    <div id="cancel-modal" class="modal-overlay hidden">
+        <div class="modal-container">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">Al cancelar, perderás tus modificaciones</h2>
+                </div>
+                <div class="modal-actions">
+                    <div class="button-row">
+                        <button type="button" id="confirm-cancel" class="button primary">Confirmar</button>
+                        <button type="button" id="cancel-cancel" class="button secondary">Volver</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="combined-script.js"></script>
+    <script src="congrats-dimmer.js"></script>
+    <script>
+        // Integrar el dimmer en el botón "Crear proyección"
+        document.addEventListener('DOMContentLoaded', function() {
+            const createButton = document.getElementById('combined-create-btn');
+            if (createButton) {
+                createButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    showCongratsDimmer();
+                });
+            }
+        });
+    </script>
+    <style>
+        /* Estilos para textareas con crecimiento automático y scroll */
+        .textarea-container textarea {
+            min-height: 40px;
+            max-height: 176px;
+            resize: none;
+            overflow-y: hidden;
+            transition: height 0.2s ease;
+        }
+        
+        .textarea-container textarea.has-scroll {
+            overflow-y: scroll;
+            height: 176px !important;
+        }
+    </style>
+
+    <script>
+        // Función para manejar el crecimiento automático de textareas
+        function setupAutoResizeTextareas() {
+            const textareas = document.querySelectorAll('.textarea-container textarea');
+            
+            textareas.forEach(textarea => {
+                // Función para ajustar la altura
+                function adjustHeight() {
+                    // Resetear altura para calcular correctamente
+                    textarea.style.height = 'auto';
+                    
+                    const scrollHeight = textarea.scrollHeight;
+                    
+                    if (scrollHeight > 176) {
+                        // Si el contenido supera 176px de altura, fijar altura máxima y mostrar scroll
+                        textarea.classList.add('has-scroll');
+                        textarea.style.height = '176px';
+                    } else {
+                        // Si no supera 176px, ajustar al contenido sin scroll
+                        textarea.classList.remove('has-scroll');
+                        const newHeight = Math.max(40, scrollHeight);
+                        textarea.style.height = newHeight + 'px';
+                    }
+                }
+                
+                // Ajustar altura inicial
+                adjustHeight();
+                
+                // Escuchar eventos de input
+                textarea.addEventListener('input', adjustHeight);
+                
+                // Escuchar eventos de paste
+                textarea.addEventListener('paste', () => {
+                    setTimeout(adjustHeight, 0);
+                });
+                
+                // Escuchar eventos de cambio
+                textarea.addEventListener('change', adjustHeight);
+            });
+        }
+        
+        // Inicializar cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', setupAutoResizeTextareas);
+        
+        // Re-inicializar cuando se muestren nuevas cards (para formularios dinámicos)
+        const observer = new MutationObserver(() => {
+            setupAutoResizeTextareas();
+        });
+        
+        observer.observe(document.body, {
+            childList: true,
+            subtree: true
+        });
+        
+        // Listener para responder a solicitudes de datos desde detalle-proyeccion.html
+        window.addEventListener('message', function(event) {
+            console.log('📨 Mensaje recibido en combined-form.html:', event.data);
+            
+            // Manejar solicitudes de datos de justificación (Plan comercial, Riesgos, Plan de salida)
+            if (event.data && event.data.type === 'REQUEST_JUSTIFICATION_DATA') {
+                console.log('📤 Enviando datos de justificación desde combined-form.html');
+                
+                // Recopilar datos de Plan comercial
+                const commercialPlanOptions = [];
+                const commercialPlanMap = {
+                    'cond1': 'Apoyo comercial del proveedor con deals',
+                    'cond2': 'Condiciones para ganar la Buy Box',
+                    'cond3': 'Inversión en ads',
+                    'cond4': 'La compra o la entrega se pueden dividir',
+                    'cond5': 'Precio competitivo con 3P y otros competidores',
+                    'cond6': 'Acuerdos comerciales asociados a la compra',
+                    'cond7': 'Envio gratis',
+                    'cond8': 'Financiación (pagos para el buyer)'
+                };
+
+                Object.keys(commercialPlanMap).forEach(checkboxId => {
+                    const checkbox = document.getElementById(checkboxId);
+                    if (checkbox && checkbox.checked) {
+                        commercialPlanOptions.push(commercialPlanMap[checkboxId]);
+                    }
+                });
+                
+                const commercialPlanText = document.getElementById('plan-comercial')?.value.trim() || '';
+
+                // Recopilar datos de Riesgos
+                const risksOptions = [];
+                const risksMap = {
+                    'risk1': 'Hay productos con aging',
+                    'risk2': 'Altos riesgos de compra'
+                };
+
+                Object.keys(risksMap).forEach(checkboxId => {
+                    const checkbox = document.getElementById(checkboxId);
+                    if (checkbox && checkbox.checked) {
+                        risksOptions.push(risksMap[checkboxId]);
+                    }
+                });
+                
+                const risksText = document.getElementById('riesgos-proyeccion')?.value.trim() || '';
+
+                // Recopilar datos de Plan de salida
+                const exitPlanOptions = [];
+                const exitPlanMap = {
+                    'exit1': 'Apoyo comercial si no se vende la mercadería',
+                    'exit2': 'Return to vendor (RTV)'
+                };
+
+                Object.keys(exitPlanMap).forEach(checkboxId => {
+                    const checkbox = document.getElementById(checkboxId);
+                    if (checkbox && checkbox.checked) {
+                        exitPlanOptions.push(exitPlanMap[checkboxId]);
+                    }
+                });
+                
+                const exitPlanText = document.getElementById('plan-salida')?.value.trim() || '';
+
+                // Responder con todos los datos de justificación
+                event.source.postMessage({
+                    type: 'JUSTIFICATION_DATA_RESPONSE',
+                    data: {
+                        commercialPlan: {
+                            selectedOptions: commercialPlanOptions,
+                            justificationText: commercialPlanText
+                        },
+                        risks: {
+                            selectedOptions: risksOptions,
+                            justificationText: risksText
+                        },
+                        exitPlan: {
+                            selectedOptions: exitPlanOptions,
+                            justificationText: exitPlanText
+                        }
+                    },
+                    source: 'combined-form.html'
+                }, '*');
+            }
+        });
+    </script>
+</body>
+</html>

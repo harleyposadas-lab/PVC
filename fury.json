@@ -1,0 +1,20 @@
+{
+  "name": "proyector-ventas-compras",
+  "version": "1.0.0",
+  "description": "Prototipo funcional del sistema Proyector de Ventas y Compras",
+  "entry": "listado-proyecciones.html",
+  "type": "static",
+  "environment": "staging",
+  "access": {
+    "teams": ["buying-operations", "commercial-analysts"],
+    "environments": ["staging", "development"]
+  },
+  "routing": {
+    "default": "/listado-proyecciones.html",
+    "static": true
+  },
+  "build": {
+    "output": "dist",
+    "assets": ["*.html", "*.js", "*.css", "*.md"]
+  }
+}
